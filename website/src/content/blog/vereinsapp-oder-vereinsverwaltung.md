@@ -5,6 +5,8 @@ description: "Beiträge und Buchhaltung oder Termine, Helfer und Engagement? Die
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Vereinssoftware", "Vergleich", "Vereinsapp", "Digitalisierung"]
+kategorie: "Software & Kommunikation"
+format: "Vergleich"
 image: "/og/blog/vereinsapp-oder-vereinsverwaltung.png"
 faq:
   - frage: "Was ist der Unterschied zwischen Vereinsapp und Vereinsverwaltung?"

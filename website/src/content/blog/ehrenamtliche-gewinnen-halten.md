@@ -5,6 +5,8 @@ description: "Weniger Engagierte, aber mehr Einsatz pro Kopf: was der Freiwillig
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Ehrenamt", "Mitgliederaktivierung", "Vereinsführung"]
+kategorie: "Vereinsführung"
+format: "Leitfaden"
 image: "/og/blog/ehrenamtliche-gewinnen-halten.png"
 faq:
   - frage: "Wie viele Menschen engagieren sich in Deutschland ehrenamtlich?"

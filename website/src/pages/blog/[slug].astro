@@ -4,7 +4,8 @@ import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import Footer from '../../components/Footer.astro';
 import { APP_URL, SITE_URL } from '../../config';
-import { beitraege, datum } from '../../blog';
+import { beitraege, datum, kategorieAnker, kategorieVerlauf } from '../../blog';
+import VerlaufKachel from '../../components/VerlaufKachel.astro';
 import { brotkrumen, lesezeit, ORG_ID, STANDARD_BILD, WEBSITE_ID } from '../../seo';
 
 export async function getStaticPaths() {
@@ -23,7 +24,7 @@ export async function getStaticPaths() {
 
 const { eintrag, verwandt } = Astro.props;
 const { Content, headings } = await render(eintrag);
-const { title, seoTitle, description, date, updated, author, tags, faq, image } = eintrag.data;
+const { title, seoTitle, description, date, updated, author, tags, faq, image, kategorie, format } = eintrag.data;
 const url = `${SITE_URL}/blog/${eintrag.id}`;
 const bild = image ? SITE_URL + image : STANDARD_BILD;
 const minuten = lesezeit(eintrag.body ?? '');
@@ -49,7 +50,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     timeRequired: `PT${minuten}M`,
   },
   brotkrumen([
-    { name: 'Blog', pfad: '/blog' },
+    { name: 'Ratgeber', pfad: '/blog' },
     { name: title, pfad: `/blog/${eintrag.id}` },
   ]),
 ];
@@ -72,97 +73,113 @@ if (faq.length > 0) {
   article={{ published: date, modified: updated, author, tags }}
 >
   <SiteHeader aktiv="blog" />
-  <main class="max-w-3xl mx-auto px-6 py-16">
-    <nav class="text-sm text-[var(--color-text-muted)] mb-6" aria-label="Brotkrumen">
-      <a href="/blog" class="hover:text-linke">Blog</a> <span aria-hidden="true">/</span> {title}
-    </nav>
+  <main>
     <article>
-      <header class="mb-10">
-        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">{title}</h1>
-        <p class="text-lg text-[var(--color-text-muted)] mb-4">{description}</p>
-        <p class="text-sm text-[var(--color-text-muted)]">
-          <time datetime={date.toISOString()}>{datum(date)}</time>
-          {updated && <span> · aktualisiert am <time datetime={updated.toISOString()}>{datum(updated)}</time></span>}
-          · {author} · {minuten} Min. Lesezeit
-        </p>
+      <header class="huelle pt-10 md:pt-14 pb-10 md:pb-12">
+        <div class="max-w-4xl">
+          <nav class="label-mono mb-8" aria-label="Brotkrumen">
+            <ol class="flex flex-wrap gap-2">
+              <li><a href="/blog" class="hover:text-[var(--color-text)]">Ratgeber</a></li>
+              <li class="flex gap-2"><span aria-hidden="true">/</span><a href={`/blog#${kategorieAnker(kategorie)}`} class="hover:text-[var(--color-text)]">{kategorie}</a></li>
+            </ol>
+          </nav>
+          <h1 class="text-[2.25rem] leading-[1.06] md:text-[3.5rem] md:leading-[1.04] font-semibold tracking-[-0.035em] text-balance">{title}</h1>
+          <p class="text-lg md:text-xl text-[var(--color-text-muted)] mt-6 leading-relaxed max-w-3xl">{description}</p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-8">
+            <VerlaufKachel verlauf={kategorieVerlauf(kategorie)} class="w-9 h-9 !rounded-full" />
+            <span class="font-medium">{author}</span>
+            <span class="label-mono">
+              <time datetime={date.toISOString()}>{datum(date)}</time>
+              {updated && <span> · aktualisiert <time datetime={updated.toISOString()}>{datum(updated)}</time></span>}
+              {' '}· {minuten} Min. Lesezeit · {format}
+            </span>
+          </div>
+        </div>
       </header>
 
-      {
-        inhalt.length >= 3 && (
-          <nav class="mb-10 p-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-raised)]" aria-label="Inhalt">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-3">Inhalt</h2>
-            <ul class="space-y-1 text-sm list-disc list-inside marker:text-linke">
-              {inhalt.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`} class="hover:text-linke">{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )
-      }
-
-      <div class="handbuch prose prose-invert max-w-none prose-headings:scroll-mt-24">
-        <Content />
-      </div>
-
-      {
-        faq.length > 0 && (
-          <section class="mt-14" aria-labelledby="faq">
-            <h2 id="faq" class="text-2xl font-bold mb-6">Häufige Fragen</h2>
-            <div class="space-y-3">
-              {faq.map((f) => (
-                <details class="group rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5">
-                  <summary class="cursor-pointer font-semibold list-none flex justify-between gap-4">
-                    {f.frage}
-                    <i class="pi pi-chevron-down text-xs mt-1.5 transition-transform group-open:rotate-180" aria-hidden="true" />
-                  </summary>
-                  <p class="mt-3 text-[var(--color-text-muted)] leading-relaxed">{f.antwort}</p>
+      <div class="huelle">
+        <div class="blatt px-5 sm:px-8 md:px-14 py-10 md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
+          <div class="min-w-0 max-w-[46rem]">
+            {
+              inhalt.length >= 3 && (
+                <details class="lg:hidden mb-10 rounded-2xl bg-[var(--color-bg)] p-5">
+                  <summary class="label-mono cursor-pointer">Inhalt</summary>
+                  <ol class="inhalt-liste mt-3 border-l border-[var(--color-border-light)] text-[0.9375rem]">
+                    {inhalt.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                  </ol>
                 </details>
-              ))}
+              )
+            }
+
+            <div class="handbuch lesetext prose max-w-none prose-headings:scroll-mt-24">
+              <Content />
             </div>
-          </section>
-        )
-      }
 
-      {
-        tags.length > 0 && (
-          <ul class="flex flex-wrap gap-2 mt-10" aria-label="Schlagworte">
-            {tags.map((t) => (
-              <li class="text-xs px-2 py-1 rounded-full bg-linke/10 text-linke">{t}</li>
-            ))}
-          </ul>
-        )
-      }
-    </article>
+            {
+              faq.length > 0 && (
+                <section class="mt-16" aria-labelledby="faq">
+                  <h2 id="faq" class="titel-3 mb-6">Häufige Fragen</h2>
+                  <div class="border-t border-[var(--color-border)]">
+                    {faq.map((f) => (
+                      <details class="group border-b border-[var(--color-border)] py-4">
+                        <summary class="cursor-pointer font-semibold list-none flex justify-between gap-4">
+                          {f.frage}
+                          <i class="pi pi-plus text-xs mt-1.5 text-[var(--color-text-muted)] transition-transform group-open:rotate-45" aria-hidden="true" />
+                        </summary>
+                        <p class="mt-2.5 text-[var(--color-text-muted)] leading-relaxed">{f.antwort}</p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              )
+            }
 
-    <aside class="mt-14 p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)]">
-      <h2 class="text-xl font-bold mb-2">Termine, Helfer und Wissen an einem Ort</h2>
-      <p class="text-[var(--color-text-muted)] mb-5">
-        PulseDeck ist im Early Access kostenlos, mit allen Funktionen. Probiert es mit eurem nächsten Termin aus.
-      </p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren</a>
-        <a href="/funktionen" class="font-semibold text-akzent hover:underline">Funktionen ansehen</a>
+            <aside class="mt-16 rounded-[1.5rem] bg-[var(--color-bg)] p-7 md:p-8 flex flex-col sm:flex-row gap-6 sm:items-center">
+              <VerlaufKachel verlauf="rot" class="w-16 h-16 shrink-0" />
+              <div>
+                <h2 class="text-xl font-semibold tracking-[-0.02em]">Termine, Helfer und Wissen an einem Ort</h2>
+                <p class="text-[var(--color-text-muted)] mt-1.5">Im Early Access kostenlos, mit allen Funktionen. Probiert es mit eurem nächsten Termin aus.</p>
+                <div class="flex flex-wrap items-center gap-3 mt-4">
+                  <a href={`${APP_URL}/registrieren`} class="btn-primaer !py-2">Jetzt ausprobieren</a>
+                  <a href="/funktionen" class="btn-sekundaer !py-2">Funktionen ansehen</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          {
+            inhalt.length >= 3 && (
+              <nav class="hidden lg:block sticky top-24 self-start" aria-label="Inhalt">
+                <p class="label-mono mb-4">Inhalt</p>
+                <ol class="inhalt-liste border-l border-[var(--color-border)] text-sm">
+                  {inhalt.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                </ol>
+              </nav>
+            )
+          }
+        </div>
       </div>
-    </aside>
+    </article>
 
     {
       verwandt.length > 0 && (
-        <section class="mt-14 pt-8 border-t border-[var(--color-border)]" aria-labelledby="weiterlesen">
-          <h2 id="weiterlesen" class="text-xl font-bold mb-4">Weiterlesen</h2>
-          <ul class="space-y-3">
+        <section class="huelle pt-20 md:pt-24" aria-labelledby="weiterlesen">
+          <h2 id="weiterlesen" class="titel-3">Weiterlesen</h2>
+          <ul class="grid gap-4 md:grid-cols-3 mt-8">
             {verwandt.map((b) => (
               <li>
-                <a href={`/blog/${b.id}`} class="font-semibold hover:text-linke">{b.data.title}</a>
-                <p class="text-sm text-[var(--color-text-muted)]">{b.data.description}</p>
+                <a href={`/blog/${b.id}`} class="group blatt !rounded-[1.5rem] p-7 flex flex-col h-full">
+                  <p class="label-mono">{b.data.kategorie} · {b.data.format}</p>
+                  <h3 class="text-lg font-semibold tracking-[-0.015em] leading-snug mt-3 text-balance group-hover:underline decoration-[1.5px] underline-offset-4">{b.data.title}</h3>
+                  <p class="text-[var(--color-text-muted)] mt-2 text-[0.9375rem] leading-relaxed">{b.data.description}</p>
+                </a>
               </li>
             ))}
           </ul>
+          <a href="/blog" class="textlink inline-block mt-8">Alle Beiträge im Ratgeber</a>
         </section>
       )
     }
-    <p class="mt-10"><a href="/blog" class="text-linke hover:underline">← Alle Beiträge</a></p>
   </main>
   <Footer />
 </Base>

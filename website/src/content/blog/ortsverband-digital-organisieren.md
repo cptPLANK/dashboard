@@ -5,6 +5,8 @@ description: "Wie Orts- und Kreisverbände ihre Arbeit digital organisieren: Jah
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Parteien", "Ortsverband", "Wahlkampf", "Datenschutz"]
+kategorie: "Vereinsführung"
+format: "Leitfaden"
 image: "/og/blog/ortsverband-digital-organisieren.png"
 faq:
   - frage: "Sind Mitgliedsdaten einer Partei besonders geschützt?"

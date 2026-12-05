@@ -5,6 +5,8 @@ description: "Was beim Vorstandswechsel zu tun ist: Anmeldung zum Vereinsregiste
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Vorstand", "Vereinsführung", "Checkliste", "Vereinswissen"]
+kategorie: "Vereinsführung"
+format: "Checkliste"
 image: "/og/blog/vorstandswechsel-verein-checkliste.png"
 faq:
   - frage: "Muss ein Vorstandswechsel ins Vereinsregister eingetragen werden?"

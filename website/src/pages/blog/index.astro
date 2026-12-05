@@ -1,58 +1,108 @@
 ---
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import Footer from '../../components/Footer.astro';
-import { beitraege, datum } from '../../blog';
+import VerlaufKachel from '../../components/VerlaufKachel.astro';
+import CtaAbschluss from '../../components/CtaAbschluss.astro';
+import { beitraege, KATEGORIEN, kategorieVerlauf } from '../../blog';
 import { SITE_URL } from '../../config';
-import { brotkrumen, ORG_ID, WEBSITE_ID } from '../../seo';
+import { brotkrumen, lesezeit, ORG_ID, WEBSITE_ID } from '../../seo';
 
 const liste = await beitraege();
+// Hervorgehoben: der markierte Beitrag, sonst der neueste
+const oben = liste.find((b) => b.data.hervorheben) ?? liste[0];
+const rest = liste.filter((b) => b !== oben);
+const themen = KATEGORIEN.map((k) => ({ ...k, beitraege: rest.filter((b) => b.data.kategorie === k.name) })).filter((k) => k.beitraege.length > 0);
+const obenInhalt = oben ? (await render(oben)).headings.filter((h) => h.depth === 2 && h.text !== 'Quellen').slice(0, 6) : [];
+
 const jsonLd = [
   {
     '@type': 'Blog',
     '@id': `${SITE_URL}/blog#blog`,
     url: `${SITE_URL}/blog`,
-    name: 'PulseDeck Blog',
+    name: 'PulseDeck Ratgeber',
     inLanguage: 'de-DE',
     isPartOf: { '@id': WEBSITE_ID },
     publisher: { '@id': ORG_ID },
     blogPost: liste.map((b) => ({ '@type': 'BlogPosting', headline: b.data.title, url: `${SITE_URL}/blog/${b.id}`, datePublished: b.data.date.toISOString() })),
   },
-  brotkrumen([{ name: 'Blog', pfad: '/blog' }]),
+  brotkrumen([{ name: 'Ratgeber', pfad: '/blog' }]),
 ];
 ---
 
 <Base
-  title="Blog: Vereinsarbeit, Ehrenamt und Datenschutz - PulseDeck"
-  description="Neuigkeiten zu PulseDeck, Praxis für Vereine, Parteien und NGOs und Einblicke in die Entwicklung."
+  title="Ratgeber: Vereinsarbeit, Ehrenamt und Datenschutz - PulseDeck"
+  description="Leitfäden, Vorlagen und Checklisten für Vereine, Ortsverbände und Initiativen: Helferplanung, Vereinsführung, Kommunikation und Datenschutz."
   path="/blog"
   jsonLd={jsonLd}
 >
   <SiteHeader aktiv="blog" />
-  <main class="max-w-3xl mx-auto px-6 py-16">
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">Blog</h1>
-    <p class="text-lg text-[var(--color-text-muted)] mb-12">
-      Neuigkeiten, Praxis und Einblicke. <a href="/blog/rss.xml" class="text-linke hover:underline">RSS-Feed</a>
-    </p>
-    <ul class="space-y-6">
-      {
-        liste.map((b) => (
-          <li>
-            <a href={`/blog/${b.id}`} class="block p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] hover:border-linke/40 transition-colors">
-              <time datetime={b.data.date.toISOString()} class="text-xs text-[var(--color-text-muted)]">{datum(b.data.date)}</time>
-              <h2 class="text-xl font-bold mt-1">{b.data.title}</h2>
-              <p class="text-[var(--color-text-muted)] mt-2">{b.data.description}</p>
-              {b.data.tags.length > 0 && (
-                <ul class="flex flex-wrap gap-2 mt-4">
-                  {b.data.tags.map((t) => <li class="text-xs px-2 py-1 rounded-full bg-linke/10 text-linke">{t}</li>)}
-                </ul>
-              )}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    {liste.length === 0 && <p class="text-[var(--color-text-muted)]">Noch keine Beiträge.</p>}
+  <main>
+    <section class="huelle pt-10 md:pt-16 pb-10">
+      <p class="abschnitt-kicker">Ratgeber</p>
+      <h1 class="titel-1 max-w-4xl">Praxiswissen für die Vereinsarbeit</h1>
+      <p class="text-lg md:text-xl text-[var(--color-text-muted)] mt-6 max-w-2xl leading-relaxed">
+        Leitfäden, Vorlagen und Checklisten für Vereine, Ortsverbände und Initiativen. Neue Beiträge gibt es auch als <a href="/blog/rss.xml" class="textlink">RSS-Feed</a>.
+      </p>
+      <nav class="mt-8 flex flex-wrap gap-2" aria-label="Themen">
+        {themen.map((k) => <a href={`#${k.anker}`} class="rounded-full border border-[var(--color-border-light)] bg-white px-4 py-1.5 text-sm font-medium hover:border-[var(--color-text)]">{k.name}</a>)}
+      </nav>
+    </section>
+
+    {
+      oben && (
+        <section class="huelle" aria-label="Empfohlener Beitrag">
+          <a href={`/blog/${oben.id}`} class="group blatt p-3 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-stretch">
+            <div class="px-5 md:px-9 py-8 md:py-12 flex flex-col">
+              <p class="label-mono">{oben.data.kategorie} · {oben.data.format}</p>
+              <h2 class="titel-2 mt-4 group-hover:underline decoration-[2px] underline-offset-[6px]">{oben.data.title}</h2>
+              <p class="text-lg text-[var(--color-text-muted)] mt-5 leading-relaxed">{oben.data.description}</p>
+              <p class="label-mono mt-auto pt-8">{lesezeit(oben.body ?? '')} Min. Lesezeit</p>
+            </div>
+            <div class:list={[`verlauf-${kategorieVerlauf(oben.data.kategorie)}`, 'rounded-[1.4rem] p-6 md:p-10 flex items-center']} aria-hidden="true">
+              <div class="w-full rounded-2xl bg-white p-6 shadow-[0_24px_50px_-24px_rgb(24_26_31_/_0.5)]">
+                <p class="label-mono">Im Beitrag</p>
+                <ol class="mt-4 border-t border-[var(--color-border)] text-[0.9375rem]">
+                  {obenInhalt.map((h, i) => (
+                    <li class="flex gap-3 py-2.5 border-b border-[var(--color-border)]">
+                      <span class="font-mono text-xs text-[var(--color-text-muted)] pt-1">{String(i + 1).padStart(2, '0')}</span>
+                      <span>{h.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </a>
+        </section>
+      )
+    }
+
+    {
+      themen.map((k) => (
+        <section id={k.anker} class="huelle pt-20 md:pt-24 scroll-mt-20" aria-labelledby={`${k.anker}-titel`}>
+          <div class="flex items-center gap-4">
+            <VerlaufKachel verlauf={kategorieVerlauf(k.name)} class="w-10 h-10 !rounded-xl" />
+            <h2 id={`${k.anker}-titel`} class="titel-3">{k.name}</h2>
+          </div>
+          <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-8">
+            {k.beitraege.map((b) => (
+              <li>
+                <a href={`/blog/${b.id}`} class="group blatt !rounded-[1.5rem] p-7 flex flex-col h-full">
+                  <p class="label-mono">{b.data.format}</p>
+                  <h3 class="text-xl font-semibold tracking-[-0.02em] leading-snug mt-3 text-balance group-hover:underline decoration-[1.5px] underline-offset-4">{b.data.title}</h3>
+                  <p class="text-[var(--color-text-muted)] mt-3 leading-relaxed text-[0.9375rem]">{b.data.description}</p>
+                  <p class="label-mono mt-auto pt-6">{lesezeit(b.body ?? '')} Min. Lesezeit</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    {liste.length === 0 && <p class="huelle text-[var(--color-text-muted)]">Noch keine Beiträge.</p>}
+
+    <CtaAbschluss />
   </main>
   <Footer />
 </Base>

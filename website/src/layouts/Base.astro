@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+// Die beiden Schriftdateien, die jede Seite sofort braucht (lateinischer Zeichensatz), vorab laden: weniger Umspringen beim Laden
+import interUrl from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import monoUrl from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
 import { APP_URL, SITE_URL } from '../config';
 import { organisation, website, STANDARD_BILD } from '../seo';
 
@@ -36,7 +39,9 @@ const graph = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={article?.author ?? 'PulseDeck'} />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#f6f5f3" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoUrl} as="font" type="font/woff2" crossorigin />
     {
       noindex ? (
         <meta name="robots" content="noindex, follow" />

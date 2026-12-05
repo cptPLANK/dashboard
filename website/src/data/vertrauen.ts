@@ -41,5 +41,10 @@ export const VERTRAUEN = [
   },
 ] as const;
 
-/** Kurzform für die Leiste unter dem Hero */
-export const VERTRAUEN_KURZ = ['Gehostet in Deutschland', 'Keine Telefonnummern nötig', 'Kein Tracking', 'Open Source'];
+/** Kennzahlen-Kacheln unter dem Hero (Belege wie oben; 0 € laut Seite /preise) */
+export const VERTRAUEN_KURZ = [
+  { wert: 'Nürnberg', label: 'Serverstandort' },
+  { wert: 'Keine', label: 'Tracking-Cookies' },
+  { wert: '0 €', label: 'im Early Access' },
+  { wert: 'AGPLv3', label: 'Open Source' },
+] as const;

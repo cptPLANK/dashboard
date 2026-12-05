@@ -36,6 +36,12 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     author: z.string().default('PulseDeck'),
     tags: z.array(z.string()).default([]),
+    /** Thema in der Übersicht (Reiter und Abschnitte); neue Themen auch in KATEGORIEN (src/blog.ts) eintragen. */
+    kategorie: z.enum(['Helferplanung', 'Vereinsführung', 'Software & Kommunikation', 'Recht & Datenschutz', 'Neuigkeiten']),
+    /** Was Lesende bekommen, sichtbar in Übersicht und Artikel. */
+    format: z.enum(['Leitfaden', 'Leitfaden mit Vorlage', 'Leitfaden mit Checkliste', 'Checkliste', 'Vergleich', 'Neuigkeit']),
+    /** Oben in der Übersicht groß zeigen (höchstens ein Beitrag; sonst der neueste). */
+    hervorheben: z.boolean().default(false),
     draft: z.boolean().default(false),
     /** Vorschaubild (Pfad unter public/, z. B. /og/blog/beitrag.png); ohne Angabe das PulseDeck-Bild. */
     image: z.string().optional(),

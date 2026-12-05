@@ -5,6 +5,8 @@ description: "Hybrid oder rein virtuell? Was das Vereinsrecht seit März 2023 er
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Mitgliederversammlung", "Vereinsrecht", "Vereinsführung"]
+kategorie: "Recht & Datenschutz"
+format: "Leitfaden mit Checkliste"
 image: "/og/blog/online-mitgliederversammlung.png"
 faq:
   - frage: "Darf ein Verein seine Mitgliederversammlung online abhalten?"

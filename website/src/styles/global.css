@@ -1,57 +1,42 @@
 @import 'tailwindcss';
 @import 'primeicons/primeicons.css';
+/* Schriften selbst gehostet (CSP erlaubt nur 'self'). Inter mit optischer Größe: große Überschriften bekommen automatisch den engeren Display-Schnitt. */
+@import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource-variable/geist-mono/wght.css';
 @plugin '@tailwindcss/typography';
 
-/* Farben und Namen wie in der Anwendung (tailwind.config.js der App), damit Website und App gleich aussehen */
+/*
+ * Erscheinungsbild der Website: hell, freundlich, viel Luft. Warmes Off-White als Grund, weiße Flächen mit großen Radien,
+ * enge Grotesk für Überschriften, kleine Mono-Labels, Pill-Buttons. Farbverläufe aus der Palette der App (Rot, Pink, Violett, Blau, Teal).
+ * Die App behält ihr dunkles Design; gemeinsam sind Logo, Rot und die Verlaufsfarben.
+ * Kontraste (WCAG): Tinte auf Grund 16 : 1, Grau auf Grund 5,9 : 1 (auf Weiß 6,4 : 1), Weiß auf Aktionsrot 5,2 : 1.
+ */
 @theme {
-  --color-linke: #ff0000;
-  --color-linke-light: #ff5050;
-  --color-linke-dark: #6f003c;
-  --color-linke-darker: #1a000f;
-  /* Markenrot bleibt für Akzente und Flächen. Für Buttons mit weißer Schrift und für roten Text gelten eigene Töne,
-     damit der Kontrast WCAG AA erfüllt (weiß auf #e00000: 5,04 : 1; #ff5050 auf #050505: 6,32 : 1). */
-  --color-cta: #e00000;
-  --color-cta-hover: #c40000;
-  --color-akzent: #ff5050;
-  --color-teal: #00b19c;
-  --color-teal-light: #00b19c;
-  --color-teal-dark: #004b5b;
-  --color-teal-darker: #001519;
-  --color-violet: #8100a1;
-  --color-violet-light: #d675d8;
-  --color-violet-dark: #8100a1;
-  --color-violet-darker: #1a0021;
-  --color-blue: #2e4fc4;
-  --color-blue-light: #d4d4ff;
-  --color-blue-dark: #2e4fc4;
-  --color-blue-darker: #0a1133;
-  --animate-blob: blob 7s infinite;
-  --animate-fadein-up: fadein-up 0.8s ease-out forwards;
-  @keyframes blob {
-    0% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(30px, -50px) scale(1.1); }
-    66% { transform: translate(-20px, 20px) scale(0.9); }
-    100% { transform: translate(0px, 0px) scale(1); }
-  }
-  @keyframes fadein-up {
-    0% { opacity: 0; transform: translateY(20px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-cta: #d91420;
+  --color-cta-hover: #b8101b;
+  --color-tinte: #181a1f;
+  /* Verlaufsfarben (aus der App abgeleitet) */
+  --color-v-koralle: #ff8a5c;
+  --color-v-rot: #ff4757;
+  --color-v-pink: #ff5fa2;
+  --color-v-violett: #b25bdc;
+  --color-v-blau: #4f6bed;
+  --color-v-teal: #14bfa6;
 }
 
 :root {
-  --linke-rot: #ff0000;
-  --color-primary: #ff0000;
-  --color-bg: #050505;
-  --color-surface: #0f0f0f;
-  --color-surface-card: #141414;
-  --color-surface-raised: #141414;
-  --color-surface-overlay: #1c1c1c;
-  --color-text: #ffffff;
-  --color-text-muted: #9ca3af;
-  --color-border: #262626;
-  --color-border-light: #404040;
-  color-scheme: dark;
+  --color-bg: #f6f5f3;
+  /* Flächen und Karten */
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-text: #181a1f;
+  --color-text-muted: #5c5f66;
+  --color-border: #e7e4df;
+  --color-border-light: #cfcbc4;
+  color-scheme: light;
 }
 
 html { scroll-behavior: smooth; }
@@ -59,68 +44,21 @@ html { scroll-behavior: smooth; }
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-::selection { background-color: var(--linke-rot); color: #fff; }
+::selection { background-color: #ffd3dc; color: var(--color-text); }
 
 a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--linke-rot);
-  outline-offset: 2px;
-}
-
-/* Animationen der Startseite (aus der App übernommen) */
-.animation-delay-100 { animation-delay: 100ms !important; }
-.animation-delay-200 { animation-delay: 200ms !important; }
-.animation-delay-300 { animation-delay: 300ms !important; }
-.animation-delay-500 { animation-delay: 500ms !important; }
-.animation-delay-1000 { animation-delay: 1000ms !important; }
-.animation-delay-2000 { animation-delay: 2000ms !important; }
-.animation-delay-4000 { animation-delay: 4000ms !important; }
-
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.4); }
-}
-@keyframes gradient-shift { 0% { background-position: 0% center; } 50% { background-position: 100% center; } 100% { background-position: 0% center; } }
-
-.animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
-.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
-.animate-slide-in-left { animation: slideInLeft 0.6s ease-out forwards; }
-.animate-slide-in-right { animation: slideInRight 0.6s ease-out forwards; }
-.animate-scale-in { animation: scaleIn 0.5s ease-out forwards; }
-.animate-float { animation: float 3s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
-
-.btn-primary-enhanced { position: relative; overflow: hidden; transition: all 0.3s ease; }
-.btn-primary-enhanced::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: 0.5s;
-}
-.btn-primary-enhanced:hover::before { left: 100%; }
-
-.text-gradient-animated {
-  background: linear-gradient(90deg, var(--linke-rot), #ff5050, var(--linke-rot));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 3s ease infinite;
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -128,53 +66,163 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
 }
 
-/* Einheitliche Buttons: Primär (eine Aktion: kostenlos starten) und Sekundär (mehr erfahren) */
 @layer components {
+  /* Äußerer Rahmen für Flächen und Abschnitte */
+  .huelle { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
+  /* Weiße Fläche mit großem Radius, auf dem Off-White-Grund */
+  .blatt { @apply rounded-[1.75rem] bg-white md:rounded-[2rem]; }
+
+  /* Überschriften: enge Grotesk */
+  .titel-1 {
+    @apply text-[2.625rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-[4.25rem] md:leading-[1.02];
+  }
+  .titel-2 {
+    @apply text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance md:text-[3rem] md:leading-[1.05];
+  }
+  .titel-3 {
+    @apply text-[1.5rem] leading-[1.15] font-semibold tracking-[-0.02em] text-balance md:text-[1.875rem];
+  }
+  /* Kleines Label in Mono und Großbuchstaben */
+  .label-mono, .abschnitt-kicker {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-text-muted)];
+  }
+  .abschnitt-kicker { @apply mb-4 block; }
+
+  /* Buttons: Pill-Form. Primär (eine Aktion: ausprobieren) und Sekundär (mehr erfahren). */
   .btn-primaer {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3 font-bold text-white shadow-lg shadow-linke/20 transition-colors hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-5 py-2.5 font-medium text-white transition-colors hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinte;
   }
   .btn-sekundaer {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border-light)] bg-[var(--color-surface-raised)] px-6 py-3 font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text-muted)];
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-tinte bg-transparent px-5 py-2.5 font-medium text-tinte transition-colors hover:bg-tinte hover:text-white;
   }
-  .abschnitt-kicker {
-    @apply mb-3 text-xs font-bold uppercase tracking-widest text-akzent;
+
+  /* Textlinks: dunkel, unterstrichen */
+  .textlink {
+    @apply font-medium text-[var(--color-text)] underline decoration-[var(--color-border-light)] decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-[var(--color-text)];
   }
+
+  /* Häkchen in Aufzählungen */
+  .haken { @apply text-v-teal; }
+
+  /* Unterpunkte mit Trennlinien (Feature-Spalten) */
+  .punkte-liste { @apply border-t border-[var(--color-border)] text-[0.9375rem]; }
+  .punkte-liste > li { @apply border-b border-[var(--color-border)] py-2.5; }
 }
 
-/* Hintergrundlicht hinter dem Hero: statische Verläufe statt animierter Blur-Filter (die kosteten auf der Startseite ~1 s Layout/Paint) */
-.hero-licht {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* Verläufe: je Thema ein Farbklang aus der App-Palette */
+.verlauf-rot { background: linear-gradient(135deg, var(--color-v-koralle) 0%, var(--color-v-rot) 45%, var(--color-v-pink) 100%); }
+.verlauf-violett { background: linear-gradient(135deg, var(--color-v-pink) 0%, var(--color-v-violett) 50%, var(--color-v-blau) 100%); }
+.verlauf-teal { background: linear-gradient(135deg, var(--color-v-teal) 0%, #3aa6ee 55%, var(--color-v-blau) 100%); }
+.verlauf-sonne { background: linear-gradient(135deg, #ffd166 0%, var(--color-v-koralle) 55%, var(--color-v-pink) 100%); }
+.verlauf-text {
+  background: linear-gradient(90deg, var(--color-v-rot), var(--color-v-pink) 50%, var(--color-v-violett));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pastellfläche hinter dem Hero */
+.hero-flaeche {
   background:
-    radial-gradient(700px circle at 20% 0%, rgb(255 0 0 / 0.09), transparent 70%),
-    radial-gradient(600px circle at 85% 30%, rgb(0 177 156 / 0.07), transparent 70%);
+    radial-gradient(60% 70% at 8% 15%, #ffdbe3 0%, transparent 60%),
+    radial-gradient(55% 60% at 70% 5%, #e2e6ff 0%, transparent 60%),
+    radial-gradient(50% 60% at 95% 85%, #d3f4ee 0%, transparent 60%),
+    radial-gradient(55% 55% at 30% 100%, #fff0c8 0%, transparent 60%),
+    #fbf4f2;
 }
 
-/* Handbuch-Text */
-.handbuch h3 { scroll-margin-top: 6rem; }
-.handbuch a { color: var(--linke-rot); }
-/* Breite Tabellen scrollen innerhalb des Artikels statt die Seite zu verbreitern (Mobil) */
-.handbuch table { display: block; max-width: 100%; overflow-x: auto; }
-.handbuch th, .handbuch td { min-width: 7rem; }
+/* Screenshot auf Verlaufsrahmen: der Verlauf schaut oben und links hervor, das App-Bild läuft rechts und unten aus */
+.verlauf-rahmen { position: relative; overflow: hidden; border-radius: 1.25rem; padding: 2rem 0 0 2rem; }
+.verlauf-rahmen > * { border-top-left-radius: 0.875rem; overflow: hidden; box-shadow: -10px 0 40px -10px rgb(0 0 0 / 0.25); }
+.verlauf-rahmen img { display: block; width: 100%; height: auto; }
+@media (min-width: 768px) { .verlauf-rahmen { padding: 2.75rem 0 0 2.75rem; } }
+/* Hochformat (Dialog-Ausschnitt): mittig, der Verlauf ist oben und an beiden Seiten zu sehen, unten läuft das Bild aus */
+.verlauf-rahmen.hochformat { padding: 2.5rem 0 0; aspect-ratio: 5 / 4; }
+.verlauf-rahmen.hochformat > * { width: min(64%, 400px); margin-inline: auto; border-top-right-radius: 0.875rem; box-shadow: 0 0 40px -8px rgb(0 0 0 / 0.3); }
+
+/* Hero-Bild: Terminliste mit davorliegendem Schichtplan */
+.hero-bild { position: relative; padding-bottom: 3rem; }
+.hero-bild-vorne {
+  position: absolute;
+  right: -0.75rem;
+  bottom: 0;
+  width: 42%;
+  aspect-ratio: 1000 / 1110;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 26px 50px -14px rgb(24 26 31 / 0.45);
+  outline: 1px solid rgb(255 255 255 / 0.08);
+}
+.hero-bild-vorne img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .hero-bild-vorne { right: 0; width: 46%; }
+}
+
+/* Handbuch- und Blogtext (Tailwind Typography mit eigenen Farben) */
+.handbuch {
+  --tw-prose-body: #2a2d33;
+  --tw-prose-headings: var(--color-text);
+  --tw-prose-lead: var(--color-text-muted);
+  --tw-prose-links: var(--color-text);
+  --tw-prose-bold: var(--color-text);
+  --tw-prose-counters: var(--color-text-muted);
+  --tw-prose-bullets: #a9a59e;
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-text);
+  --tw-prose-quote-borders: var(--color-border-light);
+  --tw-prose-captions: var(--color-text-muted);
+  --tw-prose-code: var(--color-text);
+  --tw-prose-pre-code: #e6e8ec;
+  --tw-prose-pre-bg: #181a1f;
+  --tw-prose-th-borders: var(--color-text);
+  --tw-prose-td-borders: var(--color-border);
+}
+.handbuch h2, .handbuch h3 { scroll-margin-top: 6rem; }
+.handbuch h2 { font-weight: 600; letter-spacing: -0.025em; }
+.handbuch h3 { font-weight: 600; letter-spacing: -0.01em; }
+.handbuch a {
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: rgb(217 20 32 / 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.handbuch a:hover { text-decoration-color: var(--color-cta); }
+.handbuch code { background: var(--color-bg); border-radius: 0.375rem; padding: 0.1em 0.35em; font-weight: 500; }
+.handbuch code::before, .handbuch code::after { content: none; }
+/* Tabellen als Arbeitsvorlagen: klare Kopfzeile, Ziffern in gleicher Breite; breite Tabellen scrollen im Artikel (Mobil) */
+.handbuch table { display: block; max-width: 100%; overflow-x: auto; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+.handbuch thead th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); border-bottom-width: 1.5px; }
+/* Enge Zellenabstände, damit Uhrzeiten wie „11:30-14:00“ nicht umbrechen */
+.handbuch :is(th, td) { padding-left: 0; padding-right: 1.1em; }
+.handbuch td.ohne-umbruch { white-space: nowrap; }
+
+/* Lesetext im Blog: etwas größer, ruhiger Zeilenabstand */
+.lesetext { font-size: 1.125rem; line-height: 1.75; }
+@media (max-width: 640px) { .lesetext { font-size: 1.0625rem; } }
 
 /* Checklisten ohne Formularfeld (rehypeCheckliste) */
 .handbuch .contains-task-list { list-style: none; padding-left: 0; }
 .handbuch .task-list-item { display: flex; gap: 0.6rem; align-items: baseline; }
 .checkliste-kasten {
-  flex-shrink: 0; width: 1rem; height: 1rem; border-radius: 0.25rem; border: 2px solid var(--color-border-light);
+  flex-shrink: 0; width: 1rem; height: 1rem; border-radius: 0.3rem; border: 2px solid var(--color-border-light);
   transform: translateY(0.15rem);
 }
-.checkliste-erledigt { background: var(--color-cta); border-color: var(--color-cta); }
+.checkliste-erledigt { background: var(--color-v-teal); border-color: var(--color-v-teal); }
 
-/* Kontextueller Aufruf im Blog (rehypeKontextCta) */
+/* Kontextueller Aufruf im Blog (rehypeKontextCta): Fläche im Off-White, Pill-Button */
 .handbuch .kontext-cta {
-  margin: 2.5rem 0; padding: 1.5rem; border-radius: 1rem;
-  border: 1px solid color-mix(in srgb, var(--color-cta) 40%, transparent);
-  background: color-mix(in srgb, var(--color-cta) 7%, var(--color-surface-raised));
+  margin: 2.5rem 0; padding: 1.5rem 1.75rem; border-radius: 1.25rem;
+  background: var(--color-bg);
+  font-size: 1rem;
 }
-.handbuch .kontext-cta p { margin: 0 0 0.75rem; }
-.handbuch .kontext-cta-titel { font-weight: 700; font-size: 1.15rem; color: var(--color-text); }
-.handbuch .kontext-cta-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1.25rem 0 0 !important; }
+.handbuch .kontext-cta p { margin: 0 0 0.5rem; color: var(--color-text-muted); }
+.handbuch .kontext-cta .kontext-cta-titel { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.015em; color: var(--color-text); margin-bottom: 0.375rem; }
+.handbuch .kontext-cta-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1rem 0 0 !important; }
 .handbuch .kontext-cta a.btn-primaer { color: #fff; text-decoration: none; }
-.handbuch .kontext-cta-link { font-weight: 600; }
+.handbuch .kontext-cta a.kontext-cta-link { color: var(--color-text); text-decoration-color: var(--color-border-light); }
+.handbuch .kontext-cta a.kontext-cta-link:hover { text-decoration-color: var(--color-text); }
+
+/* Inhaltsverzeichnis im Artikel */
+.inhalt-liste a { display: block; padding: 0.35rem 0 0.35rem 0.875rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--color-text-muted); line-height: 1.4; }
+.inhalt-liste a:hover { color: var(--color-text); border-left-color: var(--color-text); }

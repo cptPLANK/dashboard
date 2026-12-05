@@ -5,6 +5,9 @@ description: "So plant ihr Helfer für Sommerfest, Turnier oder Basar: welche Sc
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Helferplanung", "Ehrenamt", "Vereinsfest", "Vorlage"]
+kategorie: "Helferplanung"
+format: "Leitfaden mit Vorlage"
+hervorheben: true
 image: "/og/blog/helferplan-vereinsfest.png"
 faq:
   - frage: "Wie viele Helfer braucht man für ein Vereinsfest?"

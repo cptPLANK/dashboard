@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import Footer from '../../components/Footer.astro';
+import VerlaufKachel from '../../components/VerlaufKachel.astro';
 import { SITE_URL } from '../../config';
 import { brotkrumen, WEBSITE_ID } from '../../seo';
 
@@ -15,7 +16,7 @@ const jsonLd = [
     name: 'PulseDeck Handbuch',
     inLanguage: 'de-DE',
     isPartOf: { '@id': WEBSITE_ID },
-    hasPart: kapitel.map((k) => ({ '@type': 'TechArticle', name: k.data.title, url: `${SITE_URL}/handbuch/${k.id}` })),
+    hasPart: kapitel.map((k, i) => ({ '@type': 'TechArticle', name: k.data.title, url: `${SITE_URL}/handbuch/${k.id}` })),
   },
   brotkrumen([{ name: 'Handbuch', pfad: '/handbuch' }]),
 ];
@@ -28,24 +29,23 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <SiteHeader aktiv="handbuch" />
-  <main class="max-w-5xl mx-auto px-6 py-16">
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">Handbuch</h1>
+  <main class="huelle pt-10 md:pt-16 pb-8">
+    <p class="abschnitt-kicker">Handbuch</p>
+    <h1 class="titel-1 mb-4">Anleitungen für Mitglieder und Admins</h1>
     <p class="text-lg text-[var(--color-text-muted)] mb-12 max-w-2xl">
       Anleitungen, Workflows und Hilfe für PulseDeck - von der ersten Anmeldung bis zur Verwaltung deiner Organisation.
     </p>
-    <ul class="grid gap-4 sm:grid-cols-2">
+    <ul class="grid gap-3 sm:grid-cols-2">
       {
-        kapitel.map((k) => (
+        kapitel.map((k, i) => (
           <li>
             <a
               href={`/handbuch/${k.id}`}
-              class="flex gap-4 h-full p-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] hover:border-linke/40 hover:bg-[var(--color-surface-overlay)] transition-colors"
+              class="group blatt !rounded-[1.25rem] flex gap-4 h-full p-5"
             >
-              <div class="w-11 h-11 rounded-xl bg-linke/10 flex items-center justify-center shrink-0">
-                <i class={`pi ${k.data.icon} text-linke`} aria-hidden="true" />
-              </div>
+              <VerlaufKachel verlauf={(["rot", "violett", "teal", "sonne"] as const)[i % 4]} icon={k.data.icon} class="w-10 h-10 !rounded-xl text-sm" />
               <div>
-                <h2 class="font-bold text-lg">{k.data.title}</h2>
+                <h2 class="font-semibold text-lg group-hover:underline decoration-[1.5px] underline-offset-4">{k.data.title}</h2>
                 <p class="text-sm text-[var(--color-text-muted)] mt-1 leading-snug">{k.data.description}</p>
               </div>
             </a>

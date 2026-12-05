@@ -7,8 +7,12 @@ import SeitenKopf from '../components/SeitenKopf.astro';
 import Screenshot from '../components/Screenshot.astro';
 import VertrauensRaster from '../components/VertrauensRaster.astro';
 import CtaAbschluss from '../components/CtaAbschluss.astro';
+import VerlaufKachel from '../components/VerlaufKachel.astro';
 import { APP_URL, SITE_URL } from '../config';
-import { DASHBOARD_BILD, FUNKTIONEN } from '../data/funktionen';
+import { Picture } from 'astro:assets';
+import { FUNKTIONEN } from '../data/funktionen';
+import termineBild from '../assets/screenshots/termine.webp';
+import schichtenBild from '../assets/screenshots/helferschichten.webp';
 import { ZIELGRUPPEN, type Zielgruppe } from '../data/zielgruppen';
 import { brotkrumen, SOFTWARE_ID } from '../seo';
 
@@ -38,45 +42,50 @@ const jsonLd = [
   <main>
     <SeitenKopf kicker={`PulseDeck für ${z.name}`} titel={z.h1} text={z.intro} pfad={[{ name: `Für ${z.name}` }]}>
       <div class="flex flex-col sm:flex-row gap-3 mt-9">
-        <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+        <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren</a>
         <a href="#beispiel" class="btn-sekundaer">Beispiel ansehen</a>
       </div>
       <p class="text-sm text-[var(--color-text-muted)] mt-4">Im Early Access kostenlos, mit allen Funktionen.</p>
     </SeitenKopf>
 
-    <section class="px-4 sm:px-6 pb-16">
-      <div class="max-w-6xl mx-auto">
-        <Screenshot bild={DASHBOARD_BILD} alt="Dashboard von PulseDeck mit offenen Helferschichten, nächsten Terminen und Mitgliederübersicht" sizes="(min-width: 1200px) 1152px, 100vw" prioritaet />
+    <!-- Produktbild auf Pastellfläche, wie auf der Startseite -->
+    <section class="huelle">
+      <div class="hero-flaeche rounded-[1.75rem] md:rounded-[2rem] px-6 md:px-16 pt-12 md:pt-16 pb-8 md:pb-12">
+        <div class="max-w-4xl mx-auto hero-bild">
+          <Screenshot bild={termineBild} alt="Terminliste in PulseDeck mit Training U12, Redaktionstreffen, Arbeitseinsatz und Jahreshauptversammlung" sizes="(min-width: 1024px) 896px, 100vw" prioritaet />
+          <div class="hero-bild-vorne">
+            <Picture src={schichtenBild} alt="Helferschichten fürs Sommerfest: Aufbau 5 von 6 Plätzen belegt, Grill voll" widths={[300, 500]} sizes="(min-width: 1024px) 380px, 46vw" formats={['webp']} loading="eager" />
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="px-4 sm:px-6 py-20 bg-[var(--color-surface)] border-y border-[var(--color-border)]">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight max-w-3xl">Kennt ihr das?</h2>
-        <ul class="grid gap-4 md:grid-cols-3 mt-10">
-          {
-            z.probleme.map((p) => (
-              <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6">
-                <h3 class="font-bold">{p.titel}</h3>
-                <p class="text-sm text-[var(--color-text-muted)] mt-2 leading-relaxed">{p.text}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+    <section class="huelle py-24 md:py-32">
+      <h2 class="titel-2 max-w-3xl">Kennt ihr das?</h2>
+      <ul class="grid gap-4 md:grid-cols-3 mt-10">
+        {
+          z.probleme.map((p) => (
+            <li class="blatt !rounded-[1.5rem] p-7">
+              <h3 class="text-xl font-semibold tracking-[-0.02em]">{p.titel}</h3>
+              <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <section class="px-4 sm:px-6 py-20">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight max-w-3xl">Was PulseDeck für {z.name} übernimmt</h2>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-10">
+    <section class="huelle">
+      <div class="blatt px-6 md:px-14 py-16 md:py-20">
+        <h2 class="titel-2 max-w-3xl">Was PulseDeck für {z.name} übernimmt</h2>
+        <ul class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 mt-12">
           {
             funktionen.map((f) => (
               <li>
-                <a href={`/funktionen/${f.slug}`} class="block h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 hover:border-linke/40 transition-colors">
-                  <i class={`pi ${f.icon} text-akzent text-xl`} aria-hidden="true" />
-                  <h3 class="font-bold mt-3">{f.titel}</h3>
-                  <p class="text-sm text-[var(--color-text-muted)] mt-2 leading-relaxed">{f.kurz}</p>
+                <a href={`/funktionen/${f.slug}`} class="group block">
+                  <VerlaufKachel verlauf={f.verlauf} icon={f.icon} class="w-11 h-11 text-sm" />
+                  <p class="label-mono mt-5">{f.name}</p>
+                  <h3 class="text-xl font-semibold tracking-[-0.02em] leading-snug mt-2 group-hover:underline decoration-[1.5px] underline-offset-4">{f.titel}</h3>
+                  <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed">{f.kurz}</p>
                 </a>
               </li>
             ))
@@ -85,16 +94,16 @@ const jsonLd = [
       </div>
     </section>
 
-    <section id="beispiel" class="px-4 sm:px-6 py-20 bg-[var(--color-surface)] border-y border-[var(--color-border)] scroll-mt-20">
+    <section id="beispiel" class="huelle py-24 md:py-32 scroll-mt-20">
       <div class="max-w-3xl mx-auto">
         <p class="abschnitt-kicker">So kann es laufen</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">{z.beispiel.titel}</h2>
-        <ol class="mt-10 space-y-6">
+        <h2 class="titel-2">{z.beispiel.titel}</h2>
+        <ol class="mt-10 grid gap-3">
           {
             z.beispiel.schritte.map((s, i) => (
-              <li class="flex gap-4">
-                <span class="w-8 h-8 shrink-0 rounded-full bg-cta text-white text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
-                <p class="text-[var(--color-text-muted)] leading-relaxed pt-1">{s}</p>
+              <li class="blatt !rounded-2xl grid grid-cols-[2.5rem_1fr] gap-3 p-5 md:p-6">
+                <span class="font-mono text-sm font-medium text-[var(--color-text-muted)] pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <p class="leading-relaxed">{s}</p>
               </li>
             ))
           }
@@ -102,19 +111,24 @@ const jsonLd = [
       </div>
     </section>
 
-    <section class="px-4 sm:px-6 py-20">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight max-w-3xl">Datenschutz, auf den ihr euch berufen könnt</h2>
-        <div class="mt-10"><VertrauensRaster /></div>
-        <a href="/sicherheit" class="inline-flex items-center gap-1.5 mt-8 font-semibold text-akzent hover:underline">Alles zu Datenschutz und Sicherheit <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i></a>
+    <section class="huelle">
+      <div class="blatt px-6 md:px-14 py-16 md:py-20">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="abschnitt-kicker">Datenschutz & Sicherheit</p>
+            <h2 class="titel-2">Datenschutz, auf den ihr euch berufen könnt</h2>
+          </div>
+          <a href="/sicherheit" class="btn-sekundaer shrink-0 self-start lg:self-auto">Sicherheit & Datenschutz</a>
+        </div>
+        <VertrauensRaster />
       </div>
     </section>
 
-    <section class="px-4 sm:px-6 py-16 border-t border-[var(--color-border)]">
+    <section class="huelle pt-24 md:pt-32">
       <div class="max-w-3xl mx-auto">
-        <h2 class="text-2xl font-bold">Weiterlesen</h2>
-        <ul class="mt-6 space-y-3">
-          {z.artikel.map((a) => <li><a href={a.pfad} class="text-akzent hover:underline font-medium">{a.titel}</a></li>)}
+        <p class="abschnitt-kicker">Weiterlesen im Ratgeber</p>
+        <ul class="punkte-liste !text-lg">
+          {z.artikel.map((a) => <li class="!py-0"><a href={a.pfad} class="flex justify-between gap-4 py-4 font-medium tracking-[-0.01em] hover:underline decoration-[1.5px] underline-offset-4">{a.titel}<i class="pi pi-arrow-right text-sm mt-1.5" aria-hidden="true" /></a></li>)}
         </ul>
       </div>
     </section>

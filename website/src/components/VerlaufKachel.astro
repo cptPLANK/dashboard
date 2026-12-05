@@ -1,0 +1,22 @@
+---
+/** Quadratische Kachel mit Farbverlauf und weißem Symbol; ohne Symbol die Pulslinie aus dem Logo. Dekorativ. */
+interface Props {
+  verlauf: 'rot' | 'violett' | 'teal' | 'sonne';
+  /** PrimeIcons-Klasse, z. B. "pi-calendar" */
+  icon?: string;
+  class?: string;
+}
+const { verlauf, icon, class: klasse = '' } = Astro.props;
+---
+
+<span class:list={[`verlauf-${verlauf}`, 'flex shrink-0 items-center justify-center rounded-2xl text-white', klasse]} aria-hidden="true">
+  {
+    icon ? (
+      <i class={`pi ${icon} text-[1.35em]`} />
+    ) : (
+      <svg viewBox="80 150 352 220" class="w-[52%]" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M88 272H176L212 168L268 360L312 216L340 272H424" />
+      </svg>
+    )
+  }
+</span>

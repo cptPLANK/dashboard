@@ -5,6 +5,8 @@ description: "Signal, Threema, Spond, Vereinsplaner oder PulseDeck? Welche Whats
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["WhatsApp", "Vergleich", "Vereinskommunikation", "Vereinsapp"]
+kategorie: "Software & Kommunikation"
+format: "Vergleich"
 image: "/og/blog/whatsapp-alternativen-verein.png"
 faq:
   - frage: "Welche WhatsApp-Alternative ist für Vereine am besten?"

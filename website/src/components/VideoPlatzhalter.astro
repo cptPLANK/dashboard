@@ -17,7 +17,7 @@ const { src, poster, titel, untertitel, nachweis } = Astro.props;
 // Das Video wird selbst gehostet (kein YouTube-Embed): keine Drittanbieter, keine Cookies, CSP bleibt bei 'self'.
 ---
 
-<figure class="relative rounded-2xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-surface)] shadow-2xl shadow-black/50">
+<figure class="relative rounded-2xl overflow-hidden bg-[#050505] shadow-[0_24px_56px_-24px_rgb(24_26_31_/_0.45)]">
   {
     src ? (
       <>
@@ -27,12 +27,12 @@ const { src, poster, titel, untertitel, nachweis } = Astro.props;
           {untertitel && <track kind="captions" src={untertitel} srclang="de" label="Deutsch" default />}
         </video>
         <button type="button" data-video-play class="group absolute inset-0 flex items-center justify-center cursor-pointer" aria-label={`${titel} abspielen`}>
-          <span class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 motion-reduce:transition-none" aria-hidden="true">
-            <i class="pi pi-play text-cta text-2xl ml-1" />
+          <span class="w-18 h-18 rounded-full bg-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-105 motion-reduce:transition-none" aria-hidden="true">
+            <i class="pi pi-play text-[var(--color-text)] text-xl ml-1" />
           </span>
         </button>
       </div>
-      {nachweis && <figcaption class="px-4 py-2.5 border-t border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">{nachweis}</figcaption>}
+      {nachweis && <figcaption class="px-4 py-2.5 bg-white text-xs text-[var(--color-text-muted)]">{nachweis}</figcaption>}
       </>
     ) : (
       <div class="relative">
@@ -42,8 +42,8 @@ const { src, poster, titel, untertitel, nachweis } = Astro.props;
             <i class="pi pi-play text-white text-2xl ml-1" />
           </span>
           <figcaption>
-            <span class="block font-bold text-lg">{titel}</span>
-            <span class="block text-sm text-[var(--color-text-muted)] mt-1">Das Video ist in Arbeit und erscheint hier in Kürze.</span>
+            <span class="block font-semibold text-lg text-white">{titel}</span>
+            <span class="block text-sm text-white/70 mt-1">Das Video ist in Arbeit und erscheint hier in Kürze.</span>
           </figcaption>
         </div>
       </div>

@@ -52,3 +52,18 @@ export function rehypeKontextCta({ appUrl }) {
     else baum.children.splice(index, 0, kasten);
   };
 }
+
+/**
+ * Tabellenzellen, die nur eine Zeit- oder Zahlenspanne enthalten („11:30-14:00“, „8–10“), bekommen die Klasse `ohne-umbruch`:
+ * Sonst bricht der Browser in schmalen Spalten nach dem Bindestrich um. Der Text bleibt unverändert (Kopieren in Tabellen).
+ */
+export function rehypeSpannen() {
+  const spanne = /^\s*[\d.:,]+\s*[-–]\s*[\d.:,]+\s*(Uhr)?\s*$/;
+  return (baum) => {
+    durchlaufe(baum, (knoten) => {
+      if (knoten.type !== 'element' || knoten.tagName !== 'td' || !spanne.test(textVon(knoten))) return;
+      const klassen = knoten.properties.className ?? [];
+      knoten.properties.className = [...(Array.isArray(klassen) ? klassen : [klassen]), 'ohne-umbruch'];
+    });
+  };
+}

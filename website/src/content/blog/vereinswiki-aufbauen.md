@@ -5,6 +5,8 @@ description: "Welche Inhalte in ein Vereinswiki gehören, wie ihr es strukturier
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Vereinswissen", "Wiki", "Vereinsführung", "Vorlage"]
+kategorie: "Vereinsführung"
+format: "Leitfaden mit Vorlage"
 image: "/og/blog/vereinswiki-aufbauen.png"
 faq:
   - frage: "Was ist ein Vereinswiki?"

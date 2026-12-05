@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import { rehypeCheckliste, rehypeKontextCta } from './src/markdown/rehype-pulsedeck.mjs';
+import { rehypeCheckliste, rehypeKontextCta, rehypeSpannen } from './src/markdown/rehype-pulsedeck.mjs';
 
 // Adresse der Website selbst (kanonische URLs, Sitemap). Wird beim Bauen gesetzt (Docker-Build-Argument PUBLIC_SITE_URL).
 const site = (process.env.PUBLIC_SITE_URL || 'https://pulsedeck.de').replace(/\/+$/, '');
@@ -13,6 +13,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  markdown: { rehypePlugins: [rehypeCheckliste, [rehypeKontextCta, { appUrl }]] },
+  markdown: { rehypePlugins: [rehypeCheckliste, rehypeSpannen, [rehypeKontextCta, { appUrl }]] },
   vite: { plugins: [tailwindcss()] },
 });

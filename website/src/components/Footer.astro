@@ -5,22 +5,22 @@ import { APP_URL, KONTAKT } from '../config';
 import Logo from './Logo.astro';
 
 const jahr = new Date().getFullYear();
-const link = 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors';
+const link = 'hover:underline underline-offset-4';
 const spalten = [
   { titel: 'Produkt', links: [...FUNKTIONEN.map((f) => ({ name: f.name, href: `/funktionen/${f.slug}` })), { name: 'Kosten', href: '/preise' }] },
   { titel: 'Für wen', links: ZIELGRUPPEN.map((z) => ({ name: z.name, href: `/${z.slug}` })) },
-  { titel: 'Wissen', links: [{ name: 'Blog', href: '/blog' }, { name: 'Handbuch', href: '/handbuch' }, { name: 'Häufige Fragen', href: '/faq' }] },
+  { titel: 'Wissen', links: [{ name: 'Ratgeber', href: '/blog' }, { name: 'Handbuch', href: '/handbuch' }, { name: 'Häufige Fragen', href: '/faq' }] },
   { titel: 'Vertrauen', links: [{ name: 'Sicherheit & Datenschutz', href: '/sicherheit' }, { name: 'Datenschutzerklärung', href: '/datenschutz' }, { name: 'Impressum', href: '/impressum' }, { name: 'Seitenübersicht', href: '/sitemap' }] },
 ];
 ---
 
-<footer class="relative z-10 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 sm:px-6 pt-14 pb-10">
-  <div class="max-w-7xl mx-auto">
+<footer class="pt-20 pb-12">
+  <div class="huelle">
     <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
       <div>
-        <a href="/" class="flex items-center gap-3">
-          <Logo groesse={32} />
-          <span class="font-semibold">PulseDeck</span>
+        <a href="/" class="flex items-center gap-2.5">
+          <Logo groesse={28} />
+          <span class="font-semibold tracking-[-0.02em]">PulseDeck</span>
         </a>
         <p class="text-sm text-[var(--color-text-muted)] mt-3 max-w-xs">Termine, Helferschichten und Vereinswissen an einem Ort. Gehostet in Deutschland.</p>
         <p class="text-sm mt-4"><a href={`mailto:${KONTAKT}`} class={link}>{KONTAKT}</a></p>
@@ -29,8 +29,8 @@ const spalten = [
       {
         spalten.map((s) => (
           <nav aria-label={s.titel}>
-            <p class="text-sm font-semibold mb-3">{s.titel}</p>
-            <ul class="space-y-2 text-sm">
+            <p class="label-mono mb-4">{s.titel}</p>
+            <ul class="space-y-2.5 text-[0.9375rem]">
               {s.links.map((l) => (
                 <li>
                   <a href={l.href} class={link}>{l.name}</a>
@@ -41,6 +41,9 @@ const spalten = [
         ))
       }
     </div>
-    <p class="text-xs text-[var(--color-text-muted)] mt-12 pt-6 border-t border-[var(--color-border)]">© {jahr} PulseDeck. Open Source unter AGPLv3.</p>
+    <div class="mt-14 pt-6 border-t border-[var(--color-border-light)] flex flex-wrap justify-between gap-4">
+      <p class="label-mono">© {jahr} PulseDeck</p>
+      <p class="label-mono">Open Source unter AGPLv3 · Gehostet in Deutschland</p>
+    </div>
   </div>
 </footer>

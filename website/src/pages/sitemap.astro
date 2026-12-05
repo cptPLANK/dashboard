@@ -17,21 +17,21 @@ const gruppen: Array<Seite['gruppe']> = ['Allgemein', 'Funktionen', 'Für wen', 
 >
   <SiteHeader />
   <main class="max-w-4xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-extrabold tracking-tight mb-3">Seitenübersicht</h1>
+    <h1 class="titel-1 mb-3">Seitenübersicht</h1>
     <p class="text-[var(--color-text-muted)] mb-12">
-      Alle Seiten dieser Website. Für Suchmaschinen gibt es dieselbe Liste als <a href="/sitemap.xml" class="text-linke hover:underline">XML-Sitemap</a>.
+      Alle Seiten dieser Website. Für Suchmaschinen gibt es dieselbe Liste als <a href="/sitemap.xml" class="textlink">XML-Sitemap</a>.
     </p>
     <div class="grid gap-10 sm:grid-cols-2">
       {
         gruppen.map((g) => (
           <section>
-            <h2 class="text-lg font-bold mb-3">{g}</h2>
+            <h2 class="label-mono mb-4">{g === 'Blog' ? 'Ratgeber' : g}</h2>
             <ul class="space-y-2">
               {seiten
                 .filter((s) => s.gruppe === g)
                 .map((s) => (
                   <li>
-                    <a href={s.pfad} class="text-[var(--color-text-muted)] hover:text-linke transition-colors">
+                    <a href={s.pfad} class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline underline-offset-4 transition-colors">
                       {s.titel}
                     </a>
                   </li>

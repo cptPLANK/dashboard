@@ -4,6 +4,8 @@ description: "Was dich hier erwartet: Neuigkeiten zu PulseDeck, Praxis für die 
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["PulseDeck", "Neuigkeiten"]
+kategorie: "Neuigkeiten"
+format: "Neuigkeit"
 image: "/og/blog/willkommen-im-pulsedeck-blog.png"
 ---
 

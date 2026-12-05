@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import SeitenKopf from '../../components/SeitenKopf.astro';
 import Screenshot from '../../components/Screenshot.astro';
 import CtaAbschluss from '../../components/CtaAbschluss.astro';
+import VerlaufKachel from '../../components/VerlaufKachel.astro';
 import { APP_URL, SITE_URL } from '../../config';
 import { FUNKTIONEN, type Funktion } from '../../data/funktionen';
 import { ZIELGRUPPEN } from '../../data/zielgruppen';
@@ -40,31 +41,31 @@ const jsonLd = [
   <main>
     <SeitenKopf kicker={f.name} titel={f.titel} text={f.text} pfad={[{ name: 'Funktionen', href: '/funktionen' }, { name: f.name }]}>
       <div class="flex flex-col sm:flex-row gap-3 mt-9">
-        <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+        <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren</a>
         <a href={f.handbuch} class="btn-sekundaer"><i class="pi pi-book" aria-hidden="true"></i> Im Handbuch nachlesen</a>
       </div>
     </SeitenKopf>
 
-    <section class="px-4 sm:px-6 pb-20">
-      <div class:list={['max-w-6xl mx-auto grid gap-12 items-start', f.hochformat ? 'md:grid-cols-[0.9fr_1.1fr]' : 'lg:grid-cols-[1.3fr_0.7fr]']}>
+    <section class="huelle">
+      <div class="blatt p-3 md:p-4 grid gap-8 lg:gap-12 lg:grid-cols-[1.5fr_1fr] items-center">
         <Screenshot
           bild={f.bild}
           alt={f.bildAlt}
-          rahmen={f.hochformat ? 'karte' : 'browser'}
-          sizes={f.hochformat ? '(min-width: 768px) 480px, 100vw' : '(min-width: 1024px) 760px, 100vw'}
-          class={f.hochformat ? 'max-w-md mx-auto w-full' : ''}
+          verlauf={f.verlauf}
+          hochformat={f.hochformat}
+          sizes={f.hochformat ? '(min-width: 1024px) 420px, 64vw' : '(min-width: 1024px) 680px, 100vw'}
           prioritaet
         />
-        <div>
-          <h2 class="text-2xl font-bold">Das steckt drin</h2>
-          <ul class="mt-5 space-y-3">
-            {f.punkte.map((p) => <li class="flex gap-2.5"><i class="pi pi-check text-green-500 mt-1 text-sm" aria-hidden="true" /><span>{p}</span></li>)}
+        <div class="px-4 pb-6 lg:px-0 lg:pr-10 lg:py-8">
+          <p class="label-mono">Das steckt drin</p>
+          <ul class="punkte-liste mt-4 !text-base">
+            {f.punkte.map((p) => <li class="flex gap-2.5"><i class="pi pi-check haken mt-1 text-sm" aria-hidden="true" /><span>{p}</span></li>)}
           </ul>
-          <h2 class="text-2xl font-bold mt-12">Passt zu</h2>
-          <ul class="mt-5 flex flex-wrap gap-2">
+          <p class="label-mono mt-10">Passt zu</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
             {
               ZIELGRUPPEN.filter((z) => z.funktionen.slice(0, 4).includes(f.slug)).map((z) => (
-                <li><a href={`/${z.slug}`} class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-sm hover:border-linke/40"><i class={`pi ${z.icon} text-xs`} aria-hidden="true" />{z.name}</a></li>
+                <li><a href={`/${z.slug}`} class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-light)] px-3.5 py-1.5 text-sm font-medium hover:border-[var(--color-text)]"><i class={`pi ${z.icon} text-xs`} aria-hidden="true" />{z.name}</a></li>
               ))
             }
           </ul>
@@ -72,22 +73,20 @@ const jsonLd = [
       </div>
     </section>
 
-    <section class="px-4 sm:px-6 py-20 bg-[var(--color-surface)] border-t border-[var(--color-border)]">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Weitere Funktionen</h2>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 mt-8">
-          {
-            weitere.map((x) => (
-              <li>
-                <a href={`/funktionen/${x.slug}`} class="block h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5 hover:border-linke/40 transition-colors">
-                  <i class={`pi ${x.icon} text-akzent`} aria-hidden="true" />
-                  <h3 class="font-bold mt-2">{x.name}</h3>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+    <section class="huelle pt-24 md:pt-32">
+      <h2 class="titel-2">Weitere Funktionen</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 mt-10">
+        {
+          weitere.map((x) => (
+            <li>
+              <a href={`/funktionen/${x.slug}`} class="group blatt !rounded-[1.25rem] p-4 flex items-center gap-3.5 h-full">
+                <VerlaufKachel verlauf={x.verlauf} icon={x.icon} class="w-10 h-10 !rounded-xl text-sm" />
+                <h3 class="font-semibold tracking-[-0.01em] group-hover:underline decoration-[1.5px] underline-offset-4">{x.name}</h3>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <CtaAbschluss />

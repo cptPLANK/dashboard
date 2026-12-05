@@ -5,6 +5,8 @@ description: "Darf ein Verein WhatsApp nutzen? Was Datenschutzbehörden sagen, w
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["WhatsApp", "Datenschutz", "Vereinskommunikation"]
+kategorie: "Recht & Datenschutz"
+format: "Leitfaden mit Checkliste"
 image: "/og/blog/whatsapp-im-verein.png"
 faq:
   - frage: "Ist WhatsApp im Verein verboten?"

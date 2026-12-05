@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import dashboard from '../assets/screenshots/dashboard.webp';
 import helferschichten from '../assets/screenshots/helferschichten.webp';
 import termine from '../assets/screenshots/termine.webp';
 import wiki from '../assets/screenshots/wiki.webp';
@@ -22,6 +21,8 @@ export interface Funktion {
   bildAlt: string;
   /** Hochformat (Dialog-Ausschnitt) statt Bildschirmfoto im Querformat */
   hochformat?: boolean;
+  /** Farbverlauf für Bildrahmen und Kacheln auf der Website */
+  verlauf: 'rot' | 'violett' | 'teal' | 'sonne';
   /** Passendes Handbuch-Kapitel */
   handbuch: string;
   /** Suchbegriffe, für die die Funktionsseite gedacht ist */
@@ -32,6 +33,7 @@ export interface Funktion {
 export const FUNKTIONEN: Funktion[] = [
   {
     slug: 'helferplanung',
+    verlauf: 'rot',
     name: 'Helferplanung',
     icon: 'pi-check-square',
     titel: 'Helferschichten, in die sich alle selbst eintragen',
@@ -46,6 +48,7 @@ export const FUNKTIONEN: Funktion[] = [
   },
   {
     slug: 'termine',
+    verlauf: 'violett',
     name: 'Termine',
     icon: 'pi-calendar',
     titel: 'Termine mit Zusagen, im eigenen Kalender abonnierbar',
@@ -59,6 +62,7 @@ export const FUNKTIONEN: Funktion[] = [
   },
   {
     slug: 'vereinswiki',
+    verlauf: 'teal',
     name: 'Wiki & Wissen',
     icon: 'pi-book',
     titel: 'Vereinswissen, das den nächsten Vorstandswechsel überlebt',
@@ -72,6 +76,7 @@ export const FUNKTIONEN: Funktion[] = [
   },
   {
     slug: 'kommunikation',
+    verlauf: 'sonne',
     name: 'Feed & Umfragen',
     icon: 'pi-megaphone',
     titel: 'Ankündigungen, die nicht im Chatverlauf untergehen',
@@ -85,6 +90,7 @@ export const FUNKTIONEN: Funktion[] = [
   },
   {
     slug: 'arbeitsgruppen',
+    verlauf: 'violett',
     name: 'Arbeitsgruppen',
     icon: 'pi-users',
     titel: 'Arbeitsgruppen mit eigenen Terminen und Dokumenten',
@@ -98,6 +104,7 @@ export const FUNKTIONEN: Funktion[] = [
   },
   {
     slug: 'dateien',
+    verlauf: 'teal',
     name: 'Dateien',
     icon: 'pi-folder',
     titel: 'Dokumente an einem Ort, mit Rechten statt Mailanhängen',
@@ -111,4 +118,3 @@ export const FUNKTIONEN: Funktion[] = [
   },
 ];
 
-export const DASHBOARD_BILD = dashboard;

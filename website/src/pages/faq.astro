@@ -24,12 +24,12 @@ const jsonLd = [faqSchema(url, gruppen.flatMap((g) => g.fragen)), brotkrumen([{ 
   <SiteHeader />
   <main>
     <SeitenKopf kicker="FAQ" titel={titel} text="Was Vorstände, Ortsvorsitzende und Aktive vor dem Start wissen wollen." pfad={[{ name: 'Häufige Fragen' }]} />
-    <div class="px-4 sm:px-6 pb-20">
-      <div class="max-w-3xl mx-auto space-y-16">
+    <div class="huelle">
+      <div class="max-w-3xl space-y-20">
         {gruppen.map((g) => <FaqListe fragen={g.fragen} titel={g.titel} />)}
         <p class="text-[var(--color-text-muted)]">
-          Eure Frage ist nicht dabei? Schreibt uns an <a href={`mailto:${KONTAKT}`} class="text-akzent hover:underline">{KONTAKT}</a> oder schaut ins
-          <a href="/handbuch" class="text-akzent hover:underline">Handbuch</a>.
+          Eure Frage ist nicht dabei? Schreibt uns an <a href={`mailto:${KONTAKT}`} class="textlink">{KONTAKT}</a> oder schaut ins
+          <a href="/handbuch" class="textlink">Handbuch</a>.
         </p>
       </div>
     </div>

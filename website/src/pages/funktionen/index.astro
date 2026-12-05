@@ -28,24 +28,23 @@ const jsonLd = [
   <main>
     <SeitenKopf
       kicker="Funktionen"
-      titel="Alles, was im Chat untergeht, an einem Ort"
+      titel="Alles, was im Chat untergeht. An einem Ort."
       text="PulseDeck ersetzt nicht euren Messenger, sondern das, was dort verloren geht: Zusagen, Schichten, Ankündigungen, Dokumente und Wissen."
       pfad={[{ name: 'Funktionen' }]}
     />
-    <section class="px-4 sm:px-6 pb-20">
-      <ul class="max-w-6xl mx-auto grid gap-6 md:grid-cols-2">
+    <section class="huelle">
+      <ul class="grid gap-4 md:grid-cols-2">
         {
           FUNKTIONEN.map((f) => (
             <li>
-              <a href={`/funktionen/${f.slug}`} class="group block h-full rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] overflow-hidden hover:border-linke/40 transition-colors">
-                <div class="p-7">
-                  <p class="abschnitt-kicker"><i class={`pi ${f.icon} mr-1.5`} aria-hidden="true" />{f.name}</p>
-                  <h2 class="text-2xl font-bold tracking-tight">{f.titel}</h2>
+              <a href={`/funktionen/${f.slug}`} class="group blatt !rounded-[1.75rem] p-3 flex flex-col h-full">
+                <div class="px-5 pt-6 pb-7">
+                  <p class="label-mono">{f.name}</p>
+                  <h2 class="text-2xl md:text-[1.75rem] leading-tight font-semibold tracking-[-0.025em] mt-3 text-balance group-hover:underline decoration-[2px] underline-offset-4">{f.titel}</h2>
                   <p class="text-[var(--color-text-muted)] mt-3 leading-relaxed">{f.kurz}</p>
-                  <span class="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-akzent">Mehr zu {f.name} <i class="pi pi-arrow-right text-xs" aria-hidden="true" /></span>
                 </div>
-                <div class:list={['px-7 pb-0', f.hochformat ? 'max-h-72 overflow-hidden' : '']}>
-                  <Screenshot bild={f.bild} alt={f.bildAlt} rahmen={f.hochformat ? 'karte' : 'browser'} sizes="(min-width: 768px) 520px, 100vw" class="rounded-b-none border-b-0" />
+                <div class="mt-auto">
+                  <Screenshot bild={f.bild} alt={f.bildAlt} verlauf={f.verlauf} hochformat={f.hochformat} sizes="(min-width: 768px) 560px, 100vw" class="!rounded-[1.25rem]" />
                 </div>
               </a>
             </li>
@@ -53,6 +52,7 @@ const jsonLd = [
         }
       </ul>
     </section>
+
     <CtaAbschluss />
   </main>
   <Footer />

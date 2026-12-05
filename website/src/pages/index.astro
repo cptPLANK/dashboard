@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Footer from '../components/Footer.astro';
@@ -6,10 +7,13 @@ import Screenshot from '../components/Screenshot.astro';
 import VideoPlatzhalter from '../components/VideoPlatzhalter.astro';
 import ProblemVergleich from '../components/ProblemVergleich.astro';
 import VertrauensRaster from '../components/VertrauensRaster.astro';
+import VerlaufKachel from '../components/VerlaufKachel.astro';
 import FaqListe from '../components/FaqListe.astro';
 import CtaAbschluss from '../components/CtaAbschluss.astro';
 import { APP_URL, KONTAKT, SITE_URL } from '../config';
-import { DASHBOARD_BILD, FUNKTIONEN } from '../data/funktionen';
+import { FUNKTIONEN } from '../data/funktionen';
+import termineBild from '../assets/screenshots/termine.webp';
+import schichtenBild from '../assets/screenshots/helferschichten.webp';
 import spotPoster from '../assets/video/pulsedeck-spot-poster.webp';
 import { ZIELGRUPPEN } from '../data/zielgruppen';
 import { VERTRAUEN_KURZ } from '../data/vertrauen';
@@ -20,6 +24,35 @@ const titel = 'PulseDeck - Vereinsapp für Helferplanung & Mitglieder';
 const beschreibung =
   'Die datensichere Vereinsapp aus Deutschland: Termine, Helferschichten, Vereinswiki und Dateien an einem Ort, für Vereine, Ortsverbände und Initiativen.';
 const fragen = FAQ_ALLGEMEIN.slice(0, 5);
+const funktion = (slug: string) => FUNKTIONEN.find((f) => f.slug === slug)!;
+
+// Die drei Kernfunktionen als Dreiklang; Texte kurz, Belege in data/funktionen.ts
+const dreiklang = [
+  {
+    f: funktion('helferplanung'),
+    titel: 'Planen',
+    text: 'Termin anlegen, Schichten festlegen, Plätze vergeben. Mitglieder tragen sich selbst ein, Lücken sieht jeder sofort.',
+    punkte: ['Schichten mit Uhrzeit und Platzzahl', 'Selbsteintragung mit Notiz', 'Gewünschte Fähigkeiten je Schicht'],
+    verlauf: 'rot' as const,
+  },
+  {
+    f: funktion('termine'),
+    titel: 'Teilen',
+    text: 'Ein Link für alle: in die WhatsApp-Gruppe, per Mail oder als Kalender-Abo. Zu- und Absagen landen an einem Ort.',
+    punkte: ['Zu- und Absagen mit Teilnehmerübersicht', 'Kalender-Abo für Google, Outlook und Apple', 'Öffentliche Terminseite zum Teilen'],
+    verlauf: 'violett' as const,
+  },
+  {
+    f: funktion('vereinswiki'),
+    titel: 'Behalten',
+    text: 'Abläufe, Schlüssel, Satzung: Was euer Verein weiß, steht im Wiki. Und überlebt den nächsten Vorstandswechsel.',
+    punkte: ['Artikel nach Kategorien und Arbeitsgruppen', 'Sichtbarkeit je Rolle', 'Optionaler KI-Assistent für eure Dokumente'],
+    verlauf: 'teal' as const,
+  },
+];
+const weitere = ['kommunikation', 'arbeitsgruppen', 'dateien'].map(funktion);
+const zielgruppenVerlauf = ['rot', 'violett', 'teal'] as const;
+
 const jsonLd = [
   {
     '@type': 'SoftwareApplication',
@@ -44,43 +77,55 @@ const jsonLd = [
 <Base title={titel} description={beschreibung} path="/" jsonLd={jsonLd}>
   <SiteHeader />
   <main>
-    <!-- Hero: Problem, Zielgruppe, Beleg und Produkt im ersten Bildschirm -->
-    <section class="relative overflow-hidden px-4 sm:px-6 pt-16 md:pt-24 pb-16">
-      <div class="hero-licht" aria-hidden="true"></div>
-      <div class="relative max-w-5xl mx-auto text-center">
-        <p class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)]">
-          <span class="w-2 h-2 rounded-full bg-green-500" aria-hidden="true"></span> Early Access: alle Funktionen kostenlos
-        </p>
-        <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] mt-6">
-          Schluss mit dem<br /><span class="text-gradient-animated">WhatsApp-Chaos.</span>
-        </h1>
-        <p class="text-lg md:text-2xl text-[var(--color-text-muted)] mt-6 max-w-3xl mx-auto leading-relaxed">
-          Termine, Helferschichten und Vereinswissen an einem Ort, für <strong class="text-[var(--color-text)]">Vereine, Ortsverbände und Initiativen</strong>. Euer Chat bleibt, das Chaos geht.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-3 mt-9">
-          <a href={`${APP_URL}/registrieren`} class="btn-primaer text-lg">Jetzt ausprobieren <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
-          <a href="#so-funktionierts" class="btn-sekundaer text-lg"><i class="pi pi-play-circle" aria-hidden="true"></i> So funktioniert's</a>
+    <!-- Hero: Pastellfläche mit Versprechen links, Produkt rechts -->
+    <section class="huelle pt-2">
+      <div class="hero-flaeche rounded-[1.75rem] md:rounded-[2rem] px-6 md:px-14 pt-12 md:pt-20 pb-10 md:pb-16 grid gap-12 lg:gap-14 lg:grid-cols-[1fr_1.1fr] items-center overflow-hidden">
+        <div>
+          <p class="abschnitt-kicker">Für Vereine, Ortsverbände und Initiativen</p>
+          <h1 class="titel-1">Wo aus Zusagen Pläne werden</h1>
+          <p class="text-lg md:text-xl text-[#3d4047] mt-6 leading-relaxed max-w-xl">
+            Termine, Helferschichten und Vereinswissen an einem Ort. Euer Chat bleibt für den Austausch, PulseDeck übernimmt das Verbindliche.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+            <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren</a>
+            <a href="#so-funktionierts" class="btn-sekundaer"><i class="pi pi-play-circle" aria-hidden="true"></i> So funktioniert's</a>
+          </div>
+          <p class="text-sm text-[var(--color-text-muted)] mt-5">Im Early Access kostenlos, mit allen Funktionen. Keine Kreditkarte.</p>
         </div>
-        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-sm text-[var(--color-text-muted)]" aria-label="Auf einen Blick">
-          {VERTRAUEN_KURZ.map((v) => <li class="flex items-center gap-1.5"><i class="pi pi-check text-green-500 text-xs" aria-hidden="true" />{v}</li>)}
-        </ul>
-      </div>
-      <div class="relative max-w-6xl mx-auto mt-14">
-        <Screenshot bild={DASHBOARD_BILD} alt="Dashboard von PulseDeck: Begrüßung, Onboarding, offene Helferschichten, Mitglieder- und Terminübersicht" sizes="(min-width: 1200px) 1152px, 100vw" prioritaet />
+        <div class="hero-bild">
+          <Screenshot bild={termineBild} alt="Terminliste in PulseDeck mit Training U12, Redaktionstreffen, Arbeitseinsatz und Jahreshauptversammlung" sizes="(min-width: 1024px) 600px, 100vw" prioritaet />
+          <div class="hero-bild-vorne">
+            <Picture src={schichtenBild} alt="Helferschichten fürs Sommerfest: Aufbau 5 von 6 Plätzen belegt, Grill voll" widths={[300, 500]} sizes="(min-width: 1024px) 260px, 46vw" formats={['webp']} loading="eager" />
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="problem" class="px-4 sm:px-6 py-20 md:py-28 bg-[var(--color-surface)] border-y border-[var(--color-border)]">
-      <div class="max-w-6xl mx-auto"><ProblemVergleich /></div>
+    <!-- Kennzahlen: nur belegbare Fakten -->
+    <section class="huelle pt-6" aria-label="Auf einen Blick">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 max-w-5xl mx-auto">
+        {
+          VERTRAUEN_KURZ.map((v) => (
+            <li class="rounded-2xl bg-white px-5 py-6 text-center">
+              <span class="block text-[1.75rem] md:text-[2rem] font-semibold tracking-[-0.03em] leading-none">{v.wert}</span>
+              <span class="label-mono block mt-3">{v.label}</span>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <section id="so-funktionierts" class="px-4 sm:px-6 py-20 md:py-28 scroll-mt-20">
-      <div class="max-w-4xl mx-auto text-center">
+    <section id="problem" class="huelle py-24 md:py-32">
+      <ProblemVergleich />
+    </section>
+
+    <section id="so-funktionierts" class="huelle pb-24 md:pb-32 scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto">
         <p class="abschnitt-kicker">So funktioniert's</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Vom Chat-Aufruf zum fertigen Helferplan</h2>
-        <p class="text-lg text-[var(--color-text-muted)] mt-4">Termin anlegen, Schichten festlegen, Link teilen: Den Rest erledigen eure Mitglieder selbst.</p>
+        <h2 class="titel-2">PulseDeck in 60 Sekunden</h2>
+        <p class="text-lg text-[var(--color-text-muted)] mt-5">Termin anlegen, Schichten festlegen, Link teilen. Den Rest erledigen eure Mitglieder selbst.</p>
       </div>
-      <div class="max-w-4xl mx-auto mt-10">
+      <div class="max-w-4xl mx-auto mt-12">
         <VideoPlatzhalter
           src="/video/pulsedeck-in-60-sekunden.mp4"
           untertitel="/video/pulsedeck-in-60-sekunden.de.vtt"
@@ -89,122 +134,156 @@ const jsonLd = [
           nachweis="Musik: „Shiny Tech“ von Kevin MacLeod (incompetech.com), Lizenz Creative Commons BY 4.0. Stimme: KI-generiert."
         />
       </div>
-      <ol class="max-w-5xl mx-auto mt-12 grid gap-4 md:grid-cols-3">
+    </section>
+
+    <!-- Dreiklang: Planen, Teilen, Behalten -->
+    <section class="huelle">
+      <div class="blatt px-6 md:px-14 py-16 md:py-24">
+        <div class="text-center max-w-3xl mx-auto">
+          <h2 class="titel-2">Vom ersten Aufruf bis zum Abbau. An einem Ort.</h2>
+          <a href="/funktionen" class="btn-sekundaer mt-8">Alle Funktionen</a>
+        </div>
+        <div class="mt-16 md:mt-24 space-y-20 md:space-y-28">
+          {
+            dreiklang.map((d, i) => (
+              <div id={d.f.slug} class:list={['grid gap-10 lg:gap-16 items-center scroll-mt-24', i % 2 === 1 ? 'lg:grid-cols-[1fr_1.45fr]' : 'lg:grid-cols-[1.45fr_1fr]']}>
+                <Screenshot
+                  bild={d.f.bild}
+                  alt={d.f.bildAlt}
+                  verlauf={d.verlauf}
+                  hochformat={d.f.hochformat}
+                  sizes={d.f.hochformat ? '(min-width: 1024px) 400px, 64vw' : '(min-width: 1024px) 620px, 100vw'}
+                  class={i % 2 === 1 ? 'lg:order-2' : ''}
+                />
+                <div class:list={['max-w-md', i % 2 === 1 && 'lg:order-1']}>
+                  <VerlaufKachel verlauf={d.verlauf} icon={d.f.icon} class="w-11 h-11 text-sm" />
+                  <p class="label-mono mt-6">{d.f.name}</p>
+                  <h3 class="titel-2 mt-2">{d.titel}</h3>
+                  <p class="text-[var(--color-text-muted)] text-lg mt-4 leading-relaxed">{d.text}</p>
+                  <ul class="punkte-liste mt-6">
+                    {d.punkte.map((p) => <li>{p}</li>)}
+                  </ul>
+                  <a href={`/funktionen/${d.f.slug}`} class="textlink inline-block mt-6 text-[0.9375rem]">Mehr zu {d.f.name}</a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Claim groß, mit Verlauf -->
+    <section class="huelle py-24 md:py-32">
+      <p class="titel-1 text-center max-w-4xl mx-auto">Euer Chat bleibt. <span class="verlauf-text">Das Chaos geht.</span></p>
+    </section>
+
+    <section id="weitere-funktionen" class="huelle pb-24 md:pb-32">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="titel-2">Kümmert euch um euren Verein. Nicht um das Drumherum.</h2>
+        <p class="text-lg text-[var(--color-text-muted)] mt-5 max-w-2xl mx-auto">Ankündigungen, Arbeitsgruppen, Dokumente: Was eure Organisation sonst noch braucht, ist schon dabei.</p>
+      </div>
+      <ul class="grid gap-4 md:grid-cols-3 mt-12">
         {
-          [
-            ['Termin anlegen', 'Datum, Ort und auf Wunsch eine Arbeitsgruppe, die den Termin verantwortet.'],
-            ['Schichten festlegen', 'Aufgaben mit Uhrzeit und Zahl der Plätze, etwa Aufbau, Grill und Kasse.'],
-            ['Link teilen', 'Im Feed, per E-Mail oder in eurer bestehenden Gruppe. Mitglieder tragen sich selbst ein.'],
-          ].map(([t, x], i) => (
-            <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6">
-              <span class="w-8 h-8 rounded-full bg-cta text-white text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
-              <h3 class="font-bold mt-4">{t}</h3>
-              <p class="text-sm text-[var(--color-text-muted)] mt-2">{x}</p>
+          weitere.map((f) => (
+            <li id={f.slug} class="blatt !rounded-[1.5rem] p-7 flex flex-col scroll-mt-24">
+              <VerlaufKachel verlauf={f.verlauf} icon={f.icon} class="w-11 h-11 text-sm" />
+              <h3 class="text-xl font-semibold tracking-[-0.02em] mt-6">{f.name}</h3>
+              <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed">{f.kurz}</p>
+              <a href={`/funktionen/${f.slug}`} class="textlink mt-auto pt-5 text-[0.9375rem]">Mehr zu {f.name}</a>
             </li>
           ))
         }
-      </ol>
+      </ul>
     </section>
 
-    {
-      FUNKTIONEN.map((f, i) => (
-        <section id={f.slug} class:list={['px-4 sm:px-6 py-20 md:py-24 scroll-mt-20 border-t border-[var(--color-border)]', i % 2 === 0 ? 'bg-[var(--color-surface)]' : '']}>
-          <div class:list={['max-w-6xl mx-auto grid gap-12 items-center', f.hochformat ? 'md:grid-cols-[1.1fr_0.9fr]' : 'lg:grid-cols-[0.85fr_1.15fr]']}>
-            <div class:list={[i % 2 === 1 && 'lg:order-2']}>
-              <p class="abschnitt-kicker"><i class={`pi ${f.icon} mr-1.5`} aria-hidden="true" />{f.name}</p>
-              <h2 class="text-3xl md:text-4xl font-bold tracking-tight">{f.titel}</h2>
-              <p class="text-lg text-[var(--color-text-muted)] mt-5 leading-relaxed">{f.text}</p>
-              <ul class="mt-6 space-y-2.5">
-                {f.punkte.map((p) => (
-                  <li class="flex gap-2.5"><i class="pi pi-check text-green-500 mt-1 text-sm" aria-hidden="true" /><span>{p}</span></li>
-                ))}
-              </ul>
-              <a href={`/funktionen/${f.slug}`} class="inline-flex items-center gap-1.5 mt-7 font-semibold text-akzent hover:underline">
-                Mehr zu {f.name} <i class="pi pi-arrow-right text-xs" aria-hidden="true" />
+    <section id="zielgruppen" class="huelle pb-24 md:pb-32">
+      <div class="max-w-3xl">
+        <p class="abschnitt-kicker">Für wen</p>
+        <h2 class="titel-2">Gemacht für alle, die Ehrenamt organisieren</h2>
+      </div>
+      <ul class="grid gap-4 md:grid-cols-3 mt-12">
+        {
+          ZIELGRUPPEN.map((z, i) => (
+            <li>
+              <a href={`/${z.slug}`} class="group blatt !rounded-[1.5rem] p-3 flex flex-col h-full">
+                <VerlaufKachel verlauf={zielgruppenVerlauf[i]} icon={z.icon} class="h-36 w-full !rounded-[1.1rem] text-2xl" />
+                <div class="px-4 pt-6 pb-4 flex flex-col grow">
+                  <h3 class="text-xl font-semibold tracking-[-0.02em]">{z.name}</h3>
+                  <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed text-[0.9375rem]">{z.intro}</p>
+                  <span class="mt-auto pt-5 text-[0.9375rem] font-medium underline decoration-[var(--color-border-light)] decoration-[1.5px] underline-offset-4 group-hover:decoration-[var(--color-text)]">PulseDeck für {z.name}</span>
+                </div>
               </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="vertrauen" class="huelle">
+      <div class="blatt px-6 md:px-14 py-16 md:py-20">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="abschnitt-kicker">Datenschutz & Sicherheit</p>
+            <h2 class="titel-2">Datenschutz, den ihr eurem Vorstand erklären könnt</h2>
+            <p class="text-lg text-[var(--color-text-muted)] mt-5">Keine Versprechen. Fakten, die ihr nachprüfen könnt.</p>
+          </div>
+          <a href="/sicherheit" class="btn-sekundaer shrink-0 self-start lg:self-auto">Sicherheit & Datenschutz</a>
+        </div>
+        <VertrauensRaster />
+      </div>
+    </section>
+
+    <section id="abgrenzung" class="huelle py-24 md:py-32">
+      <h2 class="titel-2 text-center max-w-3xl mx-auto">Wofür PulseDeck da ist. Und wofür nicht.</h2>
+      <div class="grid gap-4 md:grid-cols-2 mt-12 max-w-5xl mx-auto">
+        <div class="blatt !rounded-[1.5rem] p-8">
+          <p class="label-mono">PulseDeck ist für</p>
+          <ul class="punkte-liste mt-5 !text-base">
+            {['Termine, Zusagen und Helferschichten', 'Ankündigungen, Umfragen und Newsletter', 'Arbeitsgruppen und ihre Dokumente', 'Vereinswissen, das bleibt'].map((p) => <li class="flex gap-2.5"><i class="pi pi-check haken mt-1 text-sm" aria-hidden="true" />{p}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-[1.5rem] border border-[var(--color-border-light)] p-8">
+          <p class="label-mono">Dafür gibt es bessere Werkzeuge</p>
+          <ul class="punkte-liste mt-5 !text-base text-[var(--color-text-muted)]">
+            {['Mitgliedsbeiträge, SEPA und Buchhaltung: eine Vereinsverwaltung', 'Schneller Austausch: euer Messenger', 'Serienbriefe per Post: eure Textverarbeitung'].map((p) => <li class="flex gap-2.5"><i class="pi pi-arrow-right text-xs mt-1.5" aria-hidden="true" />{p}</li>)}
+          </ul>
+          <a href="/blog/vereinsapp-oder-vereinsverwaltung" class="textlink inline-block mt-5 text-[0.9375rem]">Vereinsapp oder Vereinsverwaltung?</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zwei Wege weiter: mitgestalten oder entscheiden -->
+    <section id="pilot" class="huelle pb-24 md:pb-32">
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="blatt !rounded-[1.5rem] p-6 md:p-7 flex flex-col sm:flex-row gap-6">
+          <VerlaufKachel verlauf="sonne" class="w-full sm:w-36 h-36" />
+          <div>
+            <h2 class="text-2xl font-semibold tracking-[-0.025em]">Ihr wollt mitgestalten?</h2>
+            <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed">Werdet Pilot-Organisation: alle Funktionen kostenlos, ein direkter Draht zu den Entwicklern, und was euch fehlt, landet auf der Roadmap.</p>
+            <div class="flex flex-wrap gap-2.5 mt-5">
+              <a href={`mailto:${KONTAKT}?subject=Pilot-Organisation%20PulseDeck`} class="btn-sekundaer !py-2 text-[0.9375rem]">Als Pilot melden</a>
+              <a href="/preise" class="btn-sekundaer !py-2 text-[0.9375rem]">Kosten</a>
             </div>
-            <Screenshot bild={f.bild} alt={f.bildAlt} rahmen={f.hochformat ? 'karte' : 'browser'} sizes={f.hochformat ? '(min-width: 768px) 420px, 100vw' : '(min-width: 1024px) 640px, 100vw'} class={f.hochformat ? 'max-w-md mx-auto' : ''} />
           </div>
-        </section>
-      ))
-    }
-
-    <section id="zielgruppen" class="px-4 sm:px-6 py-20 md:py-28 border-t border-[var(--color-border)]">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-3xl">
-          <p class="abschnitt-kicker">Für wen</p>
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Für Vereine, Ortsverbände und Initiativen</h2>
-          <p class="text-lg text-[var(--color-text-muted)] mt-4">Überall dort, wo Ehrenamtliche Termine stemmen, Aufgaben teilen und Wissen weitergeben.</p>
         </div>
-        <ul class="grid gap-4 md:grid-cols-3 mt-10">
-          {
-            ZIELGRUPPEN.map((z) => (
-              <li>
-                <a href={`/${z.slug}`} class="block h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 hover:border-linke/40 transition-colors">
-                  <i class={`pi ${z.icon} text-akzent text-xl`} aria-hidden="true" />
-                  <h3 class="text-xl font-bold mt-4">{z.name}</h3>
-                  <p class="text-[var(--color-text-muted)] mt-2 text-sm leading-relaxed">{z.intro}</p>
-                  <span class="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-akzent">PulseDeck für {z.name} <i class="pi pi-arrow-right text-xs" aria-hidden="true" /></span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="vertrauen" class="px-4 sm:px-6 py-20 md:py-28 bg-[var(--color-surface)] border-t border-[var(--color-border)]">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-3xl">
-          <p class="abschnitt-kicker">Datenschutz & Sicherheit</p>
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Datenschutz, den ihr eurem Vorstand erklären könnt</h2>
-          <p class="text-lg text-[var(--color-text-muted)] mt-4">Keine Versprechen, sondern Fakten, die ihr nachprüfen könnt.</p>
-        </div>
-        <div class="mt-10"><VertrauensRaster /></div>
-        <a href="/sicherheit" class="inline-flex items-center gap-1.5 mt-8 font-semibold text-akzent hover:underline">Alles zu Sicherheit und Datenschutz <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i></a>
-      </div>
-    </section>
-
-    <section id="abgrenzung" class="px-4 sm:px-6 py-20 md:py-28 border-t border-[var(--color-border)]">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-center">Wofür PulseDeck da ist, und wofür nicht</h2>
-        <div class="grid gap-6 md:grid-cols-2 mt-10">
-          <div class="rounded-2xl border border-green-500/25 bg-green-500/5 p-7">
-            <h3 class="font-bold text-lg">PulseDeck ist für</h3>
-            <ul class="mt-4 space-y-2.5">
-              {['Termine, Zusagen und Helferschichten', 'Ankündigungen, Umfragen und Newsletter', 'Arbeitsgruppen und ihre Dokumente', 'Vereinswissen, das bleibt'].map((p) => <li class="flex gap-2.5"><i class="pi pi-check text-green-500 mt-1 text-sm" aria-hidden="true" />{p}</li>)}
-            </ul>
-          </div>
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-7">
-            <h3 class="font-bold text-lg">Dafür gibt es bessere Werkzeuge</h3>
-            <ul class="mt-4 space-y-2.5 text-[var(--color-text-muted)]">
-              {['Mitgliedsbeiträge, SEPA und Buchhaltung: eine Vereinsverwaltung', 'Schneller Austausch: euer Messenger', 'Serienbriefe per Post: eure Textverarbeitung'].map((p) => <li class="flex gap-2.5"><i class="pi pi-arrow-right text-xs mt-1.5" aria-hidden="true" />{p}</li>)}
-            </ul>
-            <a href="/blog/vereinsapp-oder-vereinsverwaltung" class="inline-block mt-5 text-sm font-semibold text-akzent hover:underline">Vereinsapp oder Vereinsverwaltung?</a>
+        <div class="blatt !rounded-[1.5rem] p-6 md:p-7 flex flex-col sm:flex-row gap-6">
+          <VerlaufKachel verlauf="teal" class="w-full sm:w-36 h-36" />
+          <div>
+            <h2 class="text-2xl font-semibold tracking-[-0.025em]">Ihr entscheidet für den Vorstand?</h2>
+            <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed">Hosting, Auftragsverarbeitung und Rechte auf einer Seite, die ihr einfach weiterleiten könnt.</p>
+            <div class="flex flex-wrap gap-2.5 mt-5">
+              <a href="/sicherheit" class="btn-sekundaer !py-2 text-[0.9375rem]">Sicherheit & Datenschutz</a>
+              <a href="/faq" class="btn-sekundaer !py-2 text-[0.9375rem]">FAQ</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="pilot" class="px-4 sm:px-6 py-20 md:py-28 bg-[var(--color-surface)] border-t border-[var(--color-border)]">
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="abschnitt-kicker">Early Access</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Werdet Pilot-Organisation</h2>
-        <p class="text-lg text-[var(--color-text-muted)] mt-5 leading-relaxed">
-          PulseDeck wird gemeinsam mit den ersten Organisationen weiterentwickelt. Als Pilot nutzt ihr alle Funktionen kostenlos, habt einen
-          direkten Draht zu den Entwicklern, und was euch fehlt, landet auf der Roadmap.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
-          <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren</a>
-          <a href={`mailto:${KONTAKT}?subject=Pilot-Organisation%20PulseDeck`} class="btn-sekundaer"><i class="pi pi-envelope" aria-hidden="true"></i> Als Pilot melden</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="px-4 sm:px-6 py-20 md:py-28 border-t border-[var(--color-border)]">
+    <section class="huelle pb-8">
       <div class="max-w-3xl mx-auto">
         <FaqListe fragen={fragen} />
-        <a href="/faq" class="inline-flex items-center gap-1.5 mt-6 font-semibold text-akzent hover:underline">Alle Fragen <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i></a>
+        <a href="/faq" class="textlink inline-block mt-6">Alle Fragen</a>
       </div>
     </section>
 

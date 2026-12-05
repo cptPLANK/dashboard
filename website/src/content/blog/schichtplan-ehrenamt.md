@@ -5,6 +5,8 @@ description: "Schichtpläne im Ehrenamt funktionieren anders als im Betrieb: Sch
 date: 2026-10-17
 author: "PulseDeck"
 tags: ["Helferplanung", "Ehrenamt", "Schichtplan"]
+kategorie: "Helferplanung"
+format: "Leitfaden"
 image: "/og/blog/schichtplan-ehrenamt.png"
 faq:
   - frage: "Was ist der Unterschied zwischen einem Schichtplan im Betrieb und im Ehrenamt?"
