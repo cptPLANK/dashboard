@@ -5,6 +5,15 @@ const CHAT_MODELL = 'mistral-small-latest';
 const BATCH = 16;
 const TIMEOUT_MS = 60_000;
 
+/**
+ * Nachricht im Format der Mistral-API: Werkzeugaufrufe des Assistenten als `{id, type: 'function', function: {name, arguments}}`.
+ * Das interne flache Format lehnt die API ab (HTTP 422), dann scheitert jede Antwort nach einem Werkzeugaufruf.
+ */
+const alsApiNachricht = (n: ChatNachricht) =>
+  n.tool_calls?.length
+    ? { role: n.role, content: n.content ?? '', tool_calls: n.tool_calls.map((a) => ({ id: a.id, type: 'function', function: { name: a.name, arguments: a.arguments } })) }
+    : n;
+
 /** Mistral über die REST-Schnittstelle (Einbettungen `mistral-embed` mit 1024 Dimensionen, Chat `mistral-small-latest`). */
 export class MistralClient implements LlmClient {
   constructor(
@@ -49,7 +58,7 @@ export class MistralClient implements LlmClient {
       '/chat/completions',
       {
         model: CHAT_MODELL,
-        messages: optionen.nachrichten,
+        messages: optionen.nachrichten.map(alsApiNachricht),
         stream: true,
         ...(optionen.tools.length > 0 ? { tools: optionen.tools.map((t) => ({ type: 'function', function: t })), tool_choice: 'auto' } : {}),
       },

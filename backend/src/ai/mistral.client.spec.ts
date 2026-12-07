@@ -98,6 +98,27 @@ describe('MistralClient', () => {
     expect(anfragen[0].body).toMatchObject({ model: 'mistral-small-latest', stream: true, tool_choice: 'auto', tools: [{ type: 'function', function: { name: 'getUpcomingEvents' } }] });
   });
 
+  it('sendet Werkzeugaufrufe und -ergebnisse im Format der Mistral-API zurück', async () => {
+    verhalten = () => ({ status: 200, typ: 'text/event-stream', body: sse({ content: 'Morgen ist Probe.' }) });
+
+    await sammle(
+      client.chat({
+        nachrichten: [
+          { role: 'user', content: 'Was steht an?' },
+          { role: 'assistant', content: null, tool_calls: [{ id: 'a1', name: 'getUpcomingEvents', arguments: '{"limit":2}' }] },
+          { role: 'tool', tool_call_id: 'a1', name: 'getUpcomingEvents', content: '[]' },
+        ],
+        tools: [],
+      })
+    );
+
+    expect(anfragen[0].body.messages).toEqual([
+      { role: 'user', content: 'Was steht an?' },
+      { role: 'assistant', content: '', tool_calls: [{ id: 'a1', type: 'function', function: { name: 'getUpcomingEvents', arguments: '{"limit":2}' } }] },
+      { role: 'tool', tool_call_id: 'a1', name: 'getUpcomingEvents', content: '[]' },
+    ]);
+  });
+
   it('übersteht Chunks, die mitten in einer Zeile enden', async () => {
     // Ein Server, der die Antwort in Stücke teilt, die Ereigniszeilen zerschneiden
     const teilServer = createServer((_req, res) => {
