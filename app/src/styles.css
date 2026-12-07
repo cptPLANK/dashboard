@@ -235,6 +235,37 @@ body {
     padding: 2rem 1.5rem 1.5rem 1.5rem !important;
 }
 
+/*
+ * Dialog-Masken (backdrop-blur-sm über maskStyleClass): Abdunkeln und Blur blenden gemeinsam über die Deckkraft ein und aus.
+ * PrimeNG animiert sonst nur die Hintergrundfarbe; der Blur stand dann bis zum Entfernen der Maske voll da und verschwand
+ * schlagartig. Entfernt wird die Maske erst nach der Ausblende-Animation des Dialogs (PrimeNG: 300 ms, wovon die letzten
+ * zwei Drittel kaum sichtbar sind), deshalb ist auch die verkürzt. Gemessen: Maske samt Blur weg nach ≈ 150 statt ≈ 360 ms.
+ * Die Dauer liest PrimeNG aus dem berechneten Stil, das Entfernen folgt also automatisch.
+ */
+.p-dialog-mask.p-overlay-mask-enter-active {
+    animation: dialog-maske-ein 150ms ease-out;
+}
+
+.p-dialog-mask.p-overlay-mask-leave-active {
+    animation: dialog-maske-aus 150ms ease-out forwards;
+}
+
+.p-dialog-leave-active {
+    animation-duration: 150ms;
+}
+
+@keyframes dialog-maske-ein {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes dialog-maske-aus {
+    to {
+        opacity: 0;
+    }
+}
+
 /* Tabs Specifics */
 .dark .p-tab,
 :root .p-tab {
