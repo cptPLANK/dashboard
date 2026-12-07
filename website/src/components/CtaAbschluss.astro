@@ -2,10 +2,13 @@
 import { APP_URL } from '../config';
 interface Props {
   titel?: string;
+  /** Zweiter Teil der Überschrift, im Verlauf */
+  hervor?: string;
   text?: string;
 }
 const {
-  titel = 'Euer nächster Termin. Diesmal mit Plan.',
+  titel = 'Euer nächster Termin.',
+  hervor = 'Diesmal mit Plan.',
   text = 'Im Early Access kostenlos, mit allen Funktionen. Registrieren, Termin mit Helferschichten anlegen, Link teilen.',
 } = Astro.props;
 ---
@@ -13,7 +16,7 @@ const {
 <section class="py-20 md:py-28">
   <div class="huelle">
     <div class="max-w-3xl mx-auto text-center">
-      <h2 class="titel-2">{titel}</h2>
+      <h2 class="titel-2">{titel} {hervor && <span class="verlauf-text">{hervor}</span>}</h2>
       <p class="text-lg text-[var(--color-text-muted)] mt-5 max-w-xl mx-auto">{text}</p>
       <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
         <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren <i class="pi pi-arrow-right text-sm" aria-hidden="true"></i></a>

@@ -1,0 +1,26 @@
+---
+/**
+ * Überschrift im sichtbaren Bereich, deren Wörter beim Laden nacheinander aufsteigen (nur CSS, kein Script).
+ * Für H1 in Hero und Seitenkopf; weiter unten übernimmt public/js/bewegung.js das Aufsteigen beim Hineinscrollen.
+ */
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'p';
+  class?: string;
+  /** Verzögerung des ersten Worts in Sekunden */
+  start?: number;
+}
+const { text, as: Tag = 'h1', class: klasse, start } = Astro.props;
+const woerter = text.split(/\s+/).filter(Boolean);
+---
+
+<Tag class:list={[klasse, 'woerter-laden']} style={start !== undefined ? `--start:${start}s` : undefined}>
+  {
+    woerter.map((wort, i) => (
+      <Fragment>
+        <span class="w" style={`--i:${i}`}>{wort}</span>
+        {i < woerter.length - 1 && ' '}
+      </Fragment>
+    ))
+  }
+</Tag>

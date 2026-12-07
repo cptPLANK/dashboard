@@ -3,6 +3,8 @@
 /* Schriften selbst gehostet (CSP erlaubt nur 'self'). Inter mit optischer Größe: große Überschriften bekommen automatisch den engeren Display-Schnitt. */
 @import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource-variable/geist-mono/wght.css';
+@import './bewegung.css';
+@import './navigation.css';
 @plugin '@tailwindcss/typography';
 
 /*
@@ -61,8 +63,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 

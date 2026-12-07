@@ -1,0 +1,329 @@
+/*
+ * Bewegung auf der Website, angelehnt an netlify.com: driftende Verläufe, Wörter, die aufsteigen oder sich einfärben,
+ * eine kleine Geschichte im Hero und die Wortmarke im Footer.
+ *
+ * Zwei Arten:
+ * - Beim Laden (Hero, Seitenkopf): reines CSS mit Verzögerungen.
+ * - Beim Hineinscrollen: public/js/bewegung.js setzt .bereit (Startzustand) und später .sichtbar (Auftritt).
+ *   Ohne Script bleibt alles sichtbar und still.
+ * Bei „Bewegung reduzieren“ (global.css) springen alle Animationen sofort in den Endzustand; das Script tut dann nichts.
+ */
+
+:root {
+  --ease-raus: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-feder: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rein-hoch {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes wort-rein {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
+}
+@keyframes pop {
+  from { opacity: 0; scale: 0.4; }
+}
+@keyframes schweben {
+  to { translate: 0 -10px; }
+}
+
+/* ---------- Beim Laden ---------- */
+
+/* Einzelne Elemente steigen auf; --start setzt die Verzögerung */
+.laden { animation: rein-hoch 0.9s var(--ease-raus) both; animation-delay: var(--start, 0s); }
+/* Listen: Kinder nacheinander (--i je Kind) */
+.laden-staffel > * { animation: rein-hoch 0.8s var(--ease-raus) both; animation-delay: calc(var(--start, 0.6s) + var(--i, 0) * 90ms); }
+
+/* Überschrift Wort für Wort (Komponente Woerter.astro) */
+.woerter-laden .w {
+  display: inline-block;
+  animation: wort-rein 0.9s var(--ease-raus) both;
+  animation-delay: calc(var(--start, 0.05s) + var(--i) * 70ms);
+}
+
+/* Hero: zwei weiche Farbschimmer wandern langsam über die Pastellfläche */
+.hero-flaeche { position: relative; isolation: isolate; }
+.hero-flaeche::before,
+.hero-flaeche::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-flaeche::before {
+  top: -30%;
+  left: -15%;
+  background: radial-gradient(closest-side, rgb(255 150 185 / 0.5), transparent);
+  animation: schimmer-a 22s ease-in-out infinite alternate;
+}
+.hero-flaeche::after {
+  bottom: -35%;
+  right: -12%;
+  background: radial-gradient(closest-side, rgb(110 215 195 / 0.42), transparent);
+  animation: schimmer-b 28s ease-in-out infinite alternate;
+}
+@keyframes schimmer-a { to { transform: translate(55%, 35%) scale(1.25); } }
+@keyframes schimmer-b { to { transform: translate(-60%, -20%) scale(0.85); } }
+
+/* Hero-Bild: der Schichtplan vorne schwebt leicht */
+.hero-bild-vorne { animation: schweben 6s ease-in-out 1s infinite alternate; }
+
+/* ---------- Hero-Geschichte: aus einer Zusage im Chat wird ein Platz im Schichtplan (HeroStory.astro) ---------- */
+
+.story {
+  position: absolute;
+  z-index: 2;
+  left: -2.25rem;
+  bottom: -0.75rem;
+  width: 17.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: var(--color-text);
+  box-shadow: 0 30px 60px -22px rgb(24 26 31 / 0.5), 0 0 0 1px rgb(24 26 31 / 0.05);
+  animation: story-rein 0.8s var(--ease-feder) 0.5s both, schweben 7s ease-in-out 2s infinite alternate;
+}
+@keyframes story-rein { from { opacity: 0; transform: translateY(24px) scale(0.92); } }
+
+.story-kopf { display: flex; align-items: center; gap: 0.5em; }
+.story-avatar,
+.story-avatare > span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+}
+.story-avatar { width: 1.9em; height: 1.9em; font-size: 0.8em; background: linear-gradient(135deg, var(--color-v-koralle), var(--color-v-pink)); }
+.story-name { font-weight: 600; }
+.story-mono { font-family: var(--font-mono); font-size: 0.68em; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+.story-kopf .story-mono { margin-left: auto; }
+
+.story-blase {
+  position: relative;
+  margin-top: 0.6em;
+  padding: 0.6em 0.85em;
+  border-radius: 1em 1em 1em 0.3em;
+  background: #f1efec;
+}
+/* „tippt …“, bis der Text kommt */
+.story-tippt {
+  position: absolute;
+  left: 0.9em;
+  top: 0.95em;
+  display: flex;
+  gap: 0.3em;
+  animation: story-weg 0.15s 1.45s both;
+}
+.story-tippt > span { width: 0.42em; height: 0.42em; border-radius: 50%; background: #a19c95; animation: hupfen 0.45s ease-in-out 1s 4 alternate; }
+.story-tippt > span:nth-child(2) { animation-delay: 1.15s; }
+.story-tippt > span:nth-child(3) { animation-delay: 1.3s; }
+@keyframes hupfen { to { translate: 0 -0.3em; opacity: 0.5; } }
+@keyframes story-weg { to { opacity: 0; } }
+/* Buchstabe für Buchstabe */
+/* Kurz und linear statt steps(): steps() rundet bei längeren Verzögerungen in Chromium falsch und lässt Buchstaben unsichtbar */
+.story-text > span { animation: tippen 0.04s linear both; animation-delay: calc(1.5s + var(--i) * 36ms); }
+@keyframes tippen { from { opacity: 0; } to { opacity: 1; } }
+
+/* Wandel und Plan klappen erst auf, wenn die Nachricht steht; die Karte wächst dabei nach oben */
+.story-mehr { display: grid; grid-template-rows: 0fr; animation: aufklappen 0.7s var(--ease-raus) 2.8s both; }
+.story-mehr > div { min-height: 0; overflow: hidden; }
+@keyframes aufklappen { to { grid-template-rows: 1fr; } }
+
+.story-wandel {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.75em 0;
+  animation: rein-hoch 0.5s var(--ease-raus) 2.95s both;
+}
+.story-wandel::before,
+.story-wandel::after { content: ''; flex: 1; height: 1px; background: var(--color-border); }
+
+.story-plan {
+  padding: 0.75em 0.85em 0.85em;
+  border-radius: 0.9em;
+  border: 1px solid var(--color-border);
+  animation: rein-hoch 0.6s var(--ease-raus) 3.1s both;
+}
+.story-zeile { display: flex; align-items: center; gap: 0.6em; }
+.story-zeile + .story-zeile { margin-top: 0.6em; }
+.story-schicht { font-weight: 600; }
+.story-zeile .story-mono { margin-left: auto; }
+.story-avatare { display: flex; }
+.story-avatare > span { width: 1.7em; height: 1.7em; font-size: 0.72em; border: 2px solid #fff; margin-left: -0.45em; }
+.story-avatare > span:first-child { margin-left: 0; }
+.story-avatare .neu { background: linear-gradient(135deg, var(--color-v-koralle), var(--color-v-pink)); animation: pop 0.5s var(--ease-feder) 3.55s both; }
+/* Zähler rollt von 3 auf 4 */
+.story-zahl { margin-left: auto; font-size: 0.85em; font-variant-numeric: tabular-nums; color: var(--color-text-muted); display: inline-flex; align-items: center; }
+.story-ziffer { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; vertical-align: bottom; }
+.story-ziffer > span { display: block; animation: rollen 0.45s var(--ease-raus) 3.7s both; }
+@keyframes rollen { to { translate: 0 -50%; } }
+.story-voll {
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  background: #dcf3ee;
+  color: #0b6b5d;
+  font-size: 0.72em;
+  font-weight: 600;
+  animation: pop 0.5s var(--ease-feder) 4s both;
+}
+.story-balken { margin-top: 0.7em; height: 0.35em; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.story-balken > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: var(--color-v-teal);
+  animation: fuellen 0.6s var(--ease-raus) 3.7s both;
+}
+@keyframes fuellen { from { scale: 0.75 1; background: var(--color-v-rot); } }
+
+@media (max-width: 1023px) {
+  .story { left: -0.5rem; }
+}
+/* Schmal: die Geschichte ersetzt den vorderen Screenshot, sonst liegen drei Ebenen übereinander */
+@media (max-width: 640px) {
+  .story { left: auto; right: -0.25rem; bottom: -1rem; width: min(15rem, 72%); font-size: 0.6875rem; padding: 0.75rem; border-radius: 1rem; }
+  .hero-bild .hero-bild-vorne { display: none; }
+}
+
+/* ---------- Lebendige Verläufe: der Farbverlauf dreht und weitet sich langsam ---------- */
+
+.verlauf-rahmen,
+.verlauf-lebt { isolation: isolate; }
+.verlauf-lebt { position: relative; overflow: hidden; }
+.verlauf-rahmen::before,
+.verlauf-lebt::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: inherit;
+  animation: verlauf-drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.verlauf-lebt::before { animation-duration: 11s; }
+@keyframes verlauf-drift {
+  from { transform: rotate(-8deg) scale(1); }
+  to { transform: rotate(14deg) scale(1.2); }
+}
+
+/* ---------- Beim Hineinscrollen (Klassen von bewegung.js) ---------- */
+
+/* Einblenden von unten; Listen nacheinander über --i */
+.bereit.zb { opacity: 0; translate: 0 28px; }
+.sichtbar.zb {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.7s ease-out, translate 0.9s var(--ease-raus);
+  transition-delay: calc(var(--i, 0) * var(--takt, 90ms));
+}
+
+/* Screenshot gleitet in seinen Verlaufsrahmen */
+.bereit.verlauf-rahmen > * { opacity: 0; translate: 7% 12%; }
+.bereit.verlauf-rahmen.hochformat > * { translate: 0 16%; }
+.sichtbar.verlauf-rahmen > * { opacity: 1; translate: 0 0; transition: translate 1.3s var(--ease-raus), opacity 0.7s ease-out; }
+
+/* Überschriften: Wort für Wort aufsteigen */
+.wh .w { display: inline-block; }
+.bereit.wh .w { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
+.sichtbar.wh .w {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.8s var(--ease-raus), transform 0.9s var(--ease-raus), filter 0.8s var(--ease-raus);
+  transition-delay: calc(var(--i) * 65ms);
+}
+
+/* Aussage: Wörter färben sich nacheinander von hell zu dunkel, danach zieht ein Textmarker über den Kernsatz */
+.aussage {
+  font-size: 1.875rem;
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@media (min-width: 768px) { .aussage { font-size: 2.75rem; line-height: 1.14; } }
+.aussage mark {
+  color: inherit;
+  background: linear-gradient(90deg, #ffd0dd, #ead5fb) no-repeat 0 88% / 100% 40%;
+  padding-inline: 0.04em;
+}
+.bereit.wf .w { color: #cbc6bf; }
+.sichtbar.wf .w { color: var(--color-text); transition: color 0.45s ease-out; transition-delay: calc(var(--i) * 55ms); }
+.bereit.wf mark { background-size: 0% 40%; }
+.sichtbar.wf mark { background-size: 100% 40%; transition: background-size 1.1s var(--ease-raus); transition-delay: calc(var(--i) * 55ms + 0.2s); }
+
+/* „Das Chaos geht.“: Buchstaben liegen durcheinander, wackeln und springen dann an ihren Platz */
+.chaos { position: relative; }
+.chaos .cw { display: inline-block; white-space: nowrap; }
+.chaos .c {
+  display: inline-block;
+  background-image: linear-gradient(90deg, var(--color-v-rot), var(--color-v-pink) 50%, var(--color-v-violett));
+  background-size: var(--bw, 100%) 100%;
+  background-position: calc(var(--bx, 0px) * -1) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Als Inline-Block reicht der Hintergrund nur über die enge Zeilenhöhe; ohne Zugabe fehlt der Verlauf in Unterlängen (g, p)
+   und Akzenten. Innenabstand vergrößert die Fläche, der negative Außenabstand hält die Zeile gleich hoch. */
+.chaos .c, .w.verlauf-text { padding-block: 0.12em 0.22em; margin-block: -0.12em -0.22em; }
+.bereit .chaos .c { translate: var(--x) var(--y); rotate: var(--r); }
+.bereit:not(.sichtbar) .chaos .c { animation: wackeln 0.8s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -3); }
+.sichtbar .chaos .c {
+  translate: 0 0;
+  rotate: 0deg;
+  transition: translate 1.1s var(--ease-feder), rotate 1.1s var(--ease-feder);
+  transition-delay: var(--d);
+}
+@keyframes wackeln {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg) translateY(-0.05em); }
+}
+
+/* ---------- Wortmarke im Footer (Wortmarke.astro) ---------- */
+
+.wortmarke { position: relative; margin-top: 4.5rem; padding-inline: clamp(0.75rem, 2.2vw, 2rem); }
+.wortmarke svg { display: block; width: 100%; height: auto; overflow: visible; clip-path: inset(-20% -5% 0 -5%); }
+.wm-puls { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wm-b { transform-box: fill-box; transition: translate 0.5s var(--ease-feder); }
+.wm-b:hover { translate: 0 -8%; }
+.wm-wort { transform-box: fill-box; transform-origin: 50% 100%; }
+/* Pulspunkt am Ende der Linie, als HTML über dem SVG, damit das Pochen auf der GPU läuft */
+.wm-punkt {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: 1.25%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-v-blau);
+}
+.wm-punkt::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; opacity: 0; }
+
+.bereit.wortmarke .wm-puls { stroke-dashoffset: 1; }
+.bereit.wortmarke .wm-b { transform: translateY(118%); }
+.bereit.wortmarke .wm-punkt { scale: 0; }
+.sichtbar.wortmarke .wm-puls { animation: wm-zeichnen 0.9s linear both; }
+.sichtbar.wortmarke .wm-b { animation: wm-hoch 0.5s var(--ease-feder) var(--d) both; }
+.sichtbar.wortmarke .wm-punkt { animation: wm-pop 0.25s var(--ease-feder) 0.9s both; }
+.sichtbar.wortmarke .wm-punkt::after { animation: wm-pochen 0.9s ease-out 1.15s infinite; }
+.sichtbar.wortmarke .wm-wort { animation: wm-schlag 0.45s ease-in-out 1.45s both; }
+@keyframes wm-zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wm-hoch { from { transform: translateY(118%); } to { transform: none; } }
+@keyframes wm-pop { from { scale: 0; } to { scale: 1; } }
+@keyframes wm-pochen { from { scale: 1; opacity: 0.5; } to { scale: 3.2; opacity: 0; } }
+/* Ba-dum: zwei Schläge */
+@keyframes wm-schlag {
+  0%, 30%, 60%, 100% { scale: 1; }
+  15% { scale: 1.03; }
+  45% { scale: 1.016; }
+}

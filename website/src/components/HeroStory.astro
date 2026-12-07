@@ -1,0 +1,39 @@
+---
+/**
+ * Kleine Geschichte im Hero, läuft einmal beim Laden (nur CSS, Ablauf in styles/bewegung.css):
+ * Lena tippt im Gruppenchat eine Zusage, daraus wird ihr Platz in der Schicht, der Zähler springt auf 4 / 4, die Schicht ist voll.
+ * Dekorativ, die Aussage steht in Überschrift und Text daneben.
+ */
+const nachricht = 'Sonntag beim Abbau? Ich bin dabei!';
+---
+
+<div class="story" aria-hidden="true">
+  <div class="story-kopf">
+    <span class="story-avatar">L</span>
+    <span class="story-name">Lena</span>
+    <span class="story-mono">Gruppenchat</span>
+  </div>
+  <div class="story-blase">
+    <span class="story-tippt"><span></span><span></span><span></span></span>
+    <span class="story-text">{[...nachricht].map((z, i) => <span style={`--i:${i}`}>{z}</span>)}</span>
+  </div>
+  <div class="story-mehr">
+    <div>
+      <div class="story-wandel story-mono">In PulseDeck</div>
+      <div class="story-plan">
+        <div class="story-zeile">
+          <span class="story-schicht">Abbau</span>
+          <span class="story-mono">So · 18–20 Uhr</span>
+        </div>
+        <div class="story-zeile">
+          <span class="story-avatare">
+            <span class="bg-v-violett">M</span><span class="bg-v-teal">A</span><span class="bg-v-blau">J</span><span class="neu">L</span>
+          </span>
+          <span class="story-zahl"><span class="story-ziffer"><span>3<br />4</span></span>&nbsp;/ 4</span>
+          <span class="story-voll">Voll</span>
+        </div>
+        <div class="story-balken"><span></span></div>
+      </div>
+    </div>
+  </div>
+</div>

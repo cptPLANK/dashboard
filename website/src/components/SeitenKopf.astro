@@ -7,6 +7,7 @@ interface Props {
   /** Brotkrumen ohne Startseite; der letzte Eintrag ist die aktuelle Seite */
   pfad?: Array<{ name: string; href?: string }>;
 }
+import Woerter from './Woerter.astro';
 const { kicker, titel, text, pfad = [] } = Astro.props;
 ---
 
@@ -29,8 +30,8 @@ const { kicker, titel, text, pfad = [] } = Astro.props;
         )
       }
       {kicker && <p class="abschnitt-kicker">{kicker}</p>}
-      <h1 class="titel-1 hyphens-auto break-words">{titel}</h1>
-      {text && <p class="text-lg md:text-xl text-[var(--color-text-muted)] mt-6 leading-relaxed max-w-3xl">{text}</p>}
+      <Woerter text={titel} class="titel-1 hyphens-auto break-words" />
+      {text && <p class="laden text-lg md:text-xl text-[var(--color-text-muted)] mt-6 leading-relaxed max-w-3xl" style="--start:0.35s">{text}</p>}
       <slot />
     </div>
   </div>

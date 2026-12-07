@@ -5,6 +5,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import Footer from '../../components/Footer.astro';
 import VerlaufKachel from '../../components/VerlaufKachel.astro';
 import CtaAbschluss from '../../components/CtaAbschluss.astro';
+import Woerter from '../../components/Woerter.astro';
 import { beitraege, KATEGORIEN, kategorieVerlauf } from '../../blog';
 import { SITE_URL } from '../../config';
 import { brotkrumen, lesezeit, ORG_ID, WEBSITE_ID } from '../../seo';
@@ -41,7 +42,7 @@ const jsonLd = [
   <main>
     <section class="huelle pt-10 md:pt-16 pb-10">
       <p class="abschnitt-kicker">Ratgeber</p>
-      <h1 class="titel-1 max-w-4xl">Praxiswissen für die Vereinsarbeit</h1>
+      <Woerter text="Praxiswissen für die Vereinsarbeit" class="titel-1 max-w-4xl" />
       <p class="text-lg md:text-xl text-[var(--color-text-muted)] mt-6 max-w-2xl leading-relaxed">
         Leitfäden, Vorlagen und Checklisten für Vereine, Ortsverbände und Initiativen. Neue Beiträge gibt es auch als <a href="/blog/rss.xml" class="textlink">RSS-Feed</a>.
       </p>
@@ -85,7 +86,7 @@ const jsonLd = [
             <VerlaufKachel verlauf={kategorieVerlauf(k.name)} class="w-10 h-10 !rounded-xl" />
             <h2 id={`${k.anker}-titel`} class="titel-3">{k.name}</h2>
           </div>
-          <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-8">
+          <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-8" data-staffel>
             {k.beitraege.map((b) => (
               <li>
                 <a href={`/blog/${b.id}`} class="group blatt !rounded-[1.5rem] p-7 flex flex-col h-full">

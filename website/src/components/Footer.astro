@@ -3,6 +3,7 @@ import { FUNKTIONEN } from '../data/funktionen';
 import { ZIELGRUPPEN } from '../data/zielgruppen';
 import { APP_URL, KONTAKT } from '../config';
 import Logo from './Logo.astro';
+import Wortmarke from './Wortmarke.astro';
 
 const jahr = new Date().getFullYear();
 const link = 'hover:underline underline-offset-4';
@@ -14,7 +15,7 @@ const spalten = [
 ];
 ---
 
-<footer class="pt-20 pb-12">
+<footer class="pt-20 overflow-hidden">
   <div class="huelle">
     <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
       <div>
@@ -46,4 +47,5 @@ const spalten = [
       <p class="label-mono">Open Source unter AGPLv3 · Gehostet in Deutschland</p>
     </div>
   </div>
+  <Wortmarke />
 </footer>

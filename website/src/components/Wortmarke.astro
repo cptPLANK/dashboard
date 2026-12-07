@@ -1,0 +1,46 @@
+---
+/**
+ * Große Wortmarke am Fuß jeder Seite. Beim Hineinscrollen zeichnet sich die Pulslinie aus dem Logo von links nach rechts,
+ * die Buchstaben steigen im Takt der Linie von unten auf, am Ende schlägt das Wort einmal wie ein Herz.
+ * Auslöser ist public/js/bewegung.js (Klassen .bereit / .sichtbar); ohne Script oder bei reduzierter Bewegung steht alles still da.
+ * Dekorativ: Der Name steht im Footer als Text.
+ */
+import { WORTMARKE, WORTMARKE_BREITE } from '../data/wortmarke';
+
+const { von, bis } = WORTMARKE_BREITE;
+const breite = bis - von;
+// Pulslinie oberhalb der Buchstaben: flach, zwei Herzschläge in der Form des Logos (Logo-Pfad × 2,4)
+const y = -1850;
+const schlag = (x: number) => `H${x}L${x + 86} ${y - 250}L${x + 221} ${y + 211}L${x + 326} ${y - 134}L${x + 394} ${y}`;
+// Herzschläge anteilig über dem Wort (über dem „u“ und zwischen „D“ und „e“), damit sie bei anderer Schrift mitwandern
+const stelle = (anteil: number) => Math.round(von + anteil * breite);
+const puls = `M${von} ${y}${schlag(stelle(0.17))}${schlag(stelle(0.68))}H${bis}`;
+// Die Linie zeichnet sich in 0,9 s linear; jeder Buchstabe steigt auf, wenn die Linie über ihm ankommt
+const dauer = 0.9;
+const verzoegerung = (x: number) => (0.05 + (dauer * (x - von)) / breite).toFixed(2);
+// Ausschnitt: links etwas Luft, rechts Platz für den Pulspunkt, unten schneidet die Kante die Buchstaben leicht an
+const box = { x: von - 20, y: -2200, b: breite + 110, h: 2075 };
+const prozent = (wert: number) => `${(wert * 100).toFixed(2)}%`;
+const punkt = `--px:${prozent((bis - box.x) / box.b)};--py:${prozent((y - box.y) / box.h)}`;
+---
+
+<div class="wortmarke" data-zeigen aria-hidden="true">
+  <div class="relative">
+    <svg viewBox={`${box.x} ${box.y} ${box.b} ${box.h}`} focusable="false">
+      <defs>
+        <linearGradient id="wm-verlauf" gradientUnits="userSpaceOnUse" x1={von} y1="0" x2={bis} y2="0">
+          <stop offset="0" stop-color="#ff8a5c" />
+          <stop offset="0.3" stop-color="#ff4757" />
+          <stop offset="0.55" stop-color="#ff5fa2" />
+          <stop offset="0.78" stop-color="#b25bdc" />
+          <stop offset="1" stop-color="#4f6bed" />
+        </linearGradient>
+      </defs>
+      <path class="wm-puls" d={puls} pathLength="1" fill="none" stroke="url(#wm-verlauf)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+      <g class="wm-wort" fill="url(#wm-verlauf)">
+        {WORTMARKE.map((b) => <path class="wm-b" d={b.d} style={`--d:${verzoegerung(b.x)}s`} />)}
+      </g>
+    </svg>
+    <span class="wm-punkt" style={punkt}></span>
+  </div>
+</div>

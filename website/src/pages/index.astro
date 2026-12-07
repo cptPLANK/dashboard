@@ -10,6 +10,8 @@ import VertrauensRaster from '../components/VertrauensRaster.astro';
 import VerlaufKachel from '../components/VerlaufKachel.astro';
 import FaqListe from '../components/FaqListe.astro';
 import CtaAbschluss from '../components/CtaAbschluss.astro';
+import Woerter from '../components/Woerter.astro';
+import HeroStory from '../components/HeroStory.astro';
 import { APP_URL, KONTAKT, SITE_URL } from '../config';
 import { FUNKTIONEN } from '../data/funktionen';
 import termineBild from '../assets/screenshots/termine.webp';
@@ -81,32 +83,33 @@ const jsonLd = [
     <section class="huelle pt-2">
       <div class="hero-flaeche rounded-[1.75rem] md:rounded-[2rem] px-6 md:px-14 pt-12 md:pt-20 pb-10 md:pb-16 grid gap-12 lg:gap-14 lg:grid-cols-[1fr_1.1fr] items-center overflow-hidden">
         <div>
-          <p class="abschnitt-kicker">Für Vereine, Ortsverbände und Initiativen</p>
-          <h1 class="titel-1">Wo aus Zusagen Pläne werden</h1>
-          <p class="text-lg md:text-xl text-[#3d4047] mt-6 leading-relaxed max-w-xl">
+          <p class="abschnitt-kicker laden">Für Vereine, Ortsverbände und Initiativen</p>
+          <Woerter text="Wo aus Zusagen Pläne werden" class="titel-1" start={0.1} />
+          <p class="laden text-lg md:text-xl text-[#3d4047] mt-6 leading-relaxed max-w-xl" style="--start:0.45s">
             Termine, Helferschichten und Vereinswissen an einem Ort. Euer Chat bleibt für den Austausch, PulseDeck übernimmt das Verbindliche.
           </p>
-          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+          <div class="laden flex flex-col sm:flex-row gap-3 mt-8" style="--start:0.6s">
             <a href={`${APP_URL}/registrieren`} class="btn-primaer">Jetzt ausprobieren</a>
             <a href="#so-funktionierts" class="btn-sekundaer"><i class="pi pi-play-circle" aria-hidden="true"></i> So funktioniert's</a>
           </div>
-          <p class="text-sm text-[var(--color-text-muted)] mt-5">Im Early Access kostenlos, mit allen Funktionen. Keine Kreditkarte.</p>
+          <p class="laden text-sm text-[var(--color-text-muted)] mt-5" style="--start:0.7s">Im Early Access kostenlos, mit allen Funktionen. Keine Kreditkarte.</p>
         </div>
-        <div class="hero-bild">
+        <div class="hero-bild laden" style="--start:0.2s">
           <Screenshot bild={termineBild} alt="Terminliste in PulseDeck mit Training U12, Redaktionstreffen, Arbeitseinsatz und Jahreshauptversammlung" sizes="(min-width: 1024px) 600px, 100vw" prioritaet />
           <div class="hero-bild-vorne">
             <Picture src={schichtenBild} alt="Helferschichten fürs Sommerfest: Aufbau 5 von 6 Plätzen belegt, Grill voll" widths={[300, 500]} sizes="(min-width: 1024px) 260px, 46vw" formats={['webp']} loading="eager" />
           </div>
+          <HeroStory />
         </div>
       </div>
     </section>
 
     <!-- Kennzahlen: nur belegbare Fakten -->
     <section class="huelle pt-6" aria-label="Auf einen Blick">
-      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 max-w-5xl mx-auto">
+      <ul class="laden-staffel grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 max-w-5xl mx-auto" style="--start:0.8s">
         {
-          VERTRAUEN_KURZ.map((v) => (
-            <li class="rounded-2xl bg-white px-5 py-6 text-center">
+          VERTRAUEN_KURZ.map((v, i) => (
+            <li class="rounded-2xl bg-white px-5 py-6 text-center" style={`--i:${i}`}>
               <span class="block text-[1.75rem] md:text-[2rem] font-semibold tracking-[-0.03em] leading-none">{v.wert}</span>
               <span class="label-mono block mt-3">{v.label}</span>
             </li>
@@ -117,6 +120,13 @@ const jsonLd = [
 
     <section id="problem" class="huelle py-24 md:py-32">
       <ProblemVergleich />
+    </section>
+
+    <!-- Aussage: färbt sich beim Lesen Wort für Wort ein -->
+    <section class="huelle pb-24 md:pb-32">
+      <p class="aussage text-center max-w-4xl mx-auto" data-woerter="faerben">
+        Kein „Wer macht nochmal was?“ mehr. Jede Schicht hat einen Namen, jeder Termin eine Uhrzeit, jedes Dokument seinen Ort. <mark>Und alle wissen Bescheid.</mark>
+      </p>
     </section>
 
     <section id="so-funktionierts" class="huelle pb-24 md:pb-32 scroll-mt-20">
@@ -174,7 +184,7 @@ const jsonLd = [
 
     <!-- Claim groß, mit Verlauf -->
     <section class="huelle py-24 md:py-32">
-      <p class="titel-1 text-center max-w-4xl mx-auto">Euer Chat bleibt. <span class="verlauf-text">Das Chaos geht.</span></p>
+      <p class="titel-1 text-center max-w-4xl mx-auto" data-woerter="heben">Euer Chat bleibt. <span class="verlauf-text" data-chaos>Das Chaos geht.</span></p>
     </section>
 
     <section id="weitere-funktionen" class="huelle pb-24 md:pb-32">
@@ -182,7 +192,7 @@ const jsonLd = [
         <h2 class="titel-2">Kümmert euch um euren Verein. Nicht um das Drumherum.</h2>
         <p class="text-lg text-[var(--color-text-muted)] mt-5 max-w-2xl mx-auto">Ankündigungen, Arbeitsgruppen, Dokumente: Was eure Organisation sonst noch braucht, ist schon dabei.</p>
       </div>
-      <ul class="grid gap-4 md:grid-cols-3 mt-12">
+      <ul class="grid gap-4 md:grid-cols-3 mt-12" data-staffel>
         {
           weitere.map((f) => (
             <li id={f.slug} class="blatt !rounded-[1.5rem] p-7 flex flex-col scroll-mt-24">
@@ -201,7 +211,7 @@ const jsonLd = [
         <p class="abschnitt-kicker">Für wen</p>
         <h2 class="titel-2">Gemacht für alle, die Ehrenamt organisieren</h2>
       </div>
-      <ul class="grid gap-4 md:grid-cols-3 mt-12">
+      <ul class="grid gap-4 md:grid-cols-3 mt-12" data-staffel>
         {
           ZIELGRUPPEN.map((z, i) => (
             <li>
@@ -235,7 +245,7 @@ const jsonLd = [
 
     <section id="abgrenzung" class="huelle py-24 md:py-32">
       <h2 class="titel-2 text-center max-w-3xl mx-auto">Wofür PulseDeck da ist. Und wofür nicht.</h2>
-      <div class="grid gap-4 md:grid-cols-2 mt-12 max-w-5xl mx-auto">
+      <div class="grid gap-4 md:grid-cols-2 mt-12 max-w-5xl mx-auto" data-staffel>
         <div class="blatt !rounded-[1.5rem] p-8">
           <p class="label-mono">PulseDeck ist für</p>
           <ul class="punkte-liste mt-5 !text-base">
@@ -254,7 +264,7 @@ const jsonLd = [
 
     <!-- Zwei Wege weiter: mitgestalten oder entscheiden -->
     <section id="pilot" class="huelle pb-24 md:pb-32">
-      <div class="grid gap-4 lg:grid-cols-2">
+      <div class="grid gap-4 lg:grid-cols-2" data-staffel>
         <div class="blatt !rounded-[1.5rem] p-6 md:p-7 flex flex-col sm:flex-row gap-6">
           <VerlaufKachel verlauf="sonne" class="w-full sm:w-36 h-36" />
           <div>

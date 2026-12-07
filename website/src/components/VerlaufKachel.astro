@@ -9,7 +9,7 @@ interface Props {
 const { verlauf, icon, class: klasse = '' } = Astro.props;
 ---
 
-<span class:list={[`verlauf-${verlauf}`, 'flex shrink-0 items-center justify-center rounded-2xl text-white', klasse]} aria-hidden="true">
+<span class:list={[`verlauf-${verlauf}`, 'verlauf-lebt flex shrink-0 items-center justify-center rounded-2xl text-white', klasse]} aria-hidden="true">
   {
     icon ? (
       <i class={`pi ${icon} text-[1.35em]`} />
