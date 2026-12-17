@@ -1,0 +1,9 @@
+/* Menüsymbole kippen beim Überfahren federnd, wie die Symbolkacheln im Menü der Website */
+nav a > i {
+    transition: rotate 0.4s var(--ease-feder), scale 0.4s var(--ease-feder), color 0.15s;
+}
+
+nav a:hover > i {
+    rotate: -8deg;
+    scale: 1.12;
+}

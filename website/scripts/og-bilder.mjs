@@ -29,7 +29,8 @@ const VERLAUF = {
   sonne: 'linear-gradient(135deg,#ffd166 0%,#ff8a5c 55%,#ff5fa2 100%)',
 };
 const THEMA_VERLAUF = { Helferplanung: 'rot', Vereinsführung: 'violett', 'Software & Kommunikation': 'teal', 'Recht & Datenschutz': 'sonne', Neuigkeiten: 'rot' };
-const PULS = '<path d="M88 272H176L212 168L268 360L312 216L340 272H424" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>';
+// Bildmarke wie src/components/Logo.astro (Höhe 44 px: Name 0,68 h = 30 px, Abstand 0,3 h)
+const LOGO = '<svg height="44" width="70.46" viewBox="-1 0.4 45.8 28.6"><defs><linearGradient id="lv" gradientUnits="userSpaceOnUse" x1="-1" y1="0" x2="44.8" y2="0"><stop offset="0" stop-color="#ff8a5c"/><stop offset="0.5" stop-color="#ff4757"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><path d="M1 19.6H3.6A3.2 3.2 0 0 0 6.8 16.4V13A3.2 3.2 0 0 1 13.2 13V16.4A3.2 3.2 0 0 0 19.6 16.4V9.6A3.2 3.2 0 0 1 26 9.6V16.4A3.2 3.2 0 0 0 32.4 16.4V5.6A3.2 3.2 0 0 1 35.6 2.4H35.8A7 7 0 0 1 35.8 16.4H32.4V27" fill="none" stroke="url(#lv)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function html(titel, { label, fuss, verlauf = 'rot' }) {
   const groesse = titel.length > 75 ? 56 : titel.length > 50 ? 64 : 76;
@@ -39,18 +40,17 @@ function html(titel, { label, fuss, verlauf = 'rot' }) {
 body{margin:0;width:1200px;height:630px;background:#f6f5f3;font-family:'Inter',Arial,sans-serif;color:#181a1f;overflow:hidden;font-optical-sizing:auto}
 .blatt{position:absolute;inset:36px;background:#fff;border-radius:40px;padding:56px 64px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
 .k{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600;letter-spacing:-.6px}
+.logo{display:flex;align-items:center;gap:13.2px;font-size:29.9px;font-weight:700;letter-spacing:-.025em;line-height:1}
 .mono{font-family:'Geist Mono',monospace;font-size:19px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#5c5f66}
 h1{font-size:${groesse}px;line-height:1.04;margin:0;font-weight:600;letter-spacing:-.035em;max-width:820px;text-wrap:balance}
 .v{background:${VERLAUF.rot};-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#ff4757,#ff5fa2 50%,#b25bdc)}
 .f{display:flex;align-items:flex-end;justify-content:space-between}
-.kachel{width:150px;height:150px;border-radius:32px;background:${VERLAUF[verlauf]};display:flex;align-items:center;justify-content:center;position:absolute;right:64px;bottom:56px}
-.kachel svg{width:80px;height:50px}
+.punkt{width:150px;height:150px;border-radius:50%;background:${VERLAUF[verlauf]};position:absolute;right:64px;bottom:56px}
 </style></head><body><div class="blatt">
-<div class="k"><div class="logo"><svg width="48" height="48" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2a2a"/><stop offset="1" stop-color="#b80000"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/>${PULS.replace('40', '44')}</svg>PulseDeck</div><div class="mono">${esc(label)}</div></div>
+<div class="k"><div class="logo">${LOGO}PulseDeck</div><div class="mono">${esc(label)}</div></div>
 <h1>${titel}</h1>
 <div class="f"><div class="mono">${esc(fuss)}</div></div>
-<div class="kachel"><svg viewBox="80 150 352 220">${PULS}</svg></div>
+<div class="punkt"></div>
 </div></body></html>`;
 }
 

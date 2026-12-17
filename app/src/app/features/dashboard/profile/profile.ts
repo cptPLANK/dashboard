@@ -23,6 +23,7 @@ import { OrganizationService } from '../../../shared/services/organization.servi
 import { SkillService, Skill, SkillCategory } from '../../../shared/services/skill.service';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { TagModule } from 'primeng/tag';
+import { avatarVerlauf } from '../../../shared/theme/avatar-verlauf';
 
 @Component({
     selector: 'app-profile',
@@ -48,6 +49,8 @@ import { TagModule } from 'primeng/tag';
     styleUrls: ['./profile.css'],
 })
 export class ProfileComponent implements OnInit {
+    /** Avatar-Hintergrund ohne Bild (Verlauf aus der Website-Palette) */
+    readonly avatarVerlauf = avatarVerlauf;
     readonly auth = inject(AuthService);
     private readonly api = inject(ApiService);
     private readonly members = inject(MembersService);

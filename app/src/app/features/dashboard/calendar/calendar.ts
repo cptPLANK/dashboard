@@ -50,6 +50,7 @@ import { RealtimeService } from '../../../core/realtime.service';
 import { SkillService, Skill } from '../../../shared/services/skill.service';
 import { OrganizationService } from '../../../shared/services/organization.service';
 import { AnalyticsService } from '../../../shared/services/analytics.service';
+import { avatarVerlauf } from '../../../shared/theme/avatar-verlauf';
 
 @Component({
   selector: 'app-calendar',
@@ -645,16 +646,9 @@ export class CalendarComponent implements OnInit, OnDestroy {
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   }
 
-  /**
-   * Helper: Get color from name
-   */
+  /** Hintergrund (Verlauf aus der Website-Palette) für Avatare ohne Bild */
   getAvatarColor(name: string): string {
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const hue = Math.abs(hash % 360);
-    return `hsl(${hue}, 70%, 50%)`;
+    return avatarVerlauf(name);
   }
 
   // --- iCal Export Methods ---

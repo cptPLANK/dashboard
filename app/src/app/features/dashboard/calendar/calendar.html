@@ -59,7 +59,7 @@
                 <div
                     class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)]">
                     <span
-                        class="text-[10px] md:text-xs font-medium text-[var(--color-text-muted)] uppercase leading-tight">{{
+                        class="text-[10px] md:text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-[0.08em] leading-tight">{{
                         parseDate(event.date) | date:'MMM' }}</span>
                     <span class="text-base md:text-xl font-bold text-[var(--color-text)] leading-tight">{{
                         parseDate(event.date) |
@@ -185,7 +185,7 @@
                                 [title]="user.name">
                             } @else {
                             <div class="w-5 h-5 rounded-full border border-[var(--color-surface-raised)] flex items-center justify-center text-[8px] font-bold text-white shadow-sm"
-                                [style.background-color]="getAvatarColor(user.name)" [title]="user.name">
+                                [style.background]="getAvatarColor(user.name)" [title]="user.name">
                                 {{ getInitials(user.name) }}
                             </div>
                             }
@@ -505,7 +505,7 @@
         <div
             class="flex items-center gap-3 p-3 bg-[var(--color-surface-raised)] rounded-lg border border-[var(--color-border)]">
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                [style.background-color]="getAvatarColor(reg.member?.name || '')">
+                [style.background]="getAvatarColor(reg.member?.name || '')">
                 {{ getInitials(reg.member?.name || '') }}
             </div>
             <div class="flex-1 min-w-0">
@@ -649,7 +649,7 @@
                 <div class="flex -space-x-2 mt-3 pt-3 border-t border-[var(--color-border)]/50">
                     @for (signup of slot.signups; track signup.id) {
                     <div class="w-6 h-6 rounded-full border border-[var(--color-surface-card)] flex items-center justify-center text-[8px] font-bold text-white cursor-help"
-                        [style.background-color]="getAvatarColor(signup.member?.name || '')"
+                        [style.background]="getAvatarColor(signup.member?.name || '')"
                         [pTooltip]="signup.member?.name" tooltipPosition="top">
                         {{ getInitials(signup.member?.name || '') }}
                     </div>

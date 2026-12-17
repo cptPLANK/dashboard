@@ -37,6 +37,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { MenuModule } from 'primeng/menu';
 import { RouterModule } from '@angular/router';
+import { avatarVerlauf } from '../../../shared/theme/avatar-verlauf';
 
 @Component({
   selector: 'app-working-groups',
@@ -377,13 +378,9 @@ export class WorkingGroupsComponent implements OnInit {
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   }
 
+  /** Hintergrund (Verlauf aus der Website-Palette) für Avatare ohne Bild */
   getAvatarColor(name: string): string {
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const hue = Math.abs(hash % 360);
-    return `hsl(${hue}, 70%, 50%)`;
+    return avatarVerlauf(name);
   }
 
   /**

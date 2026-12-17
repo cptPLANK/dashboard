@@ -13,6 +13,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { ContactsService } from '../../../shared/services/contacts.service';
 import { ContactPerson } from '../../../shared/models/contact-person.model';
 import { AuthService } from '../../../shared/services/auth.service';
+import { avatarVerlauf } from '../../../shared/theme/avatar-verlauf';
 
 @Component({
     selector: 'app-contacts',
@@ -33,6 +34,8 @@ import { AuthService } from '../../../shared/services/auth.service';
     styleUrl: './contacts.css',
 })
 export class ContactsComponent implements OnInit {
+    /** Avatar-Hintergrund ohne Bild (Verlauf aus der Website-Palette) */
+    readonly avatarVerlauf = avatarVerlauf;
     private contactsService = inject(ContactsService);
     private confirmationService = inject(ConfirmationService);
     private messageService = inject(MessageService);

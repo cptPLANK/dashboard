@@ -1,3 +1,5 @@
+const defaultTheme = require('tailwindcss/defaultTheme');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: 'class',
@@ -6,7 +8,22 @@ module.exports = {
     ],
     theme: {
         extend: {
+            // Schriften wie auf der Website (selbst gehostet, Import in styles.css)
+            fontFamily: {
+                sans: ['"Inter Variable"', ...defaultTheme.fontFamily.sans],
+                mono: ['"Geist Mono Variable"', ...defaultTheme.fontFamily.mono],
+            },
             colors: {
+                // Verlaufsfarben der Website (website/src/styles/global.css); für Akzente, nicht für die Org-Primärfarbe
+                'v': {
+                    koralle: '#ff8a5c',
+                    rot: '#ff4757',
+                    pink: '#ff5fa2',
+                    violett: '#b25bdc',
+                    blau: '#4f6bed',
+                    teal: '#14bfa6',
+                },
+
                 // ═══════════════════════════════════════════════════════════
                 // DIE LINKE BRAND COLORS
                 // ═══════════════════════════════════════════════════════════

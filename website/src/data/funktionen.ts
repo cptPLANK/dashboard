@@ -98,7 +98,7 @@ export const FUNKTIONEN: Funktion[] = [
     text: 'Arbeitsgruppen geben Neuen einen überschaubaren Einstieg und den Aktiven einen eigenen Raum. Jede Gruppe hat ihre Mitglieder, Termine und angepinnten Dokumente. Mitglieder treten selbst bei und sehen danach die passenden Termine.',
     punkte: ['Beitreten und Verlassen per Klick', 'Termine und Dateien je Gruppe', 'Leitung pflegt Inhalte der Gruppe', 'Sichtbarkeit nur für Gruppenmitglieder möglich'],
     bild: gruppen,
-    bildAlt: 'Arbeitsgruppen in PulseDeck: Festausschuss, Jugendabteilung, Platz & Technik, Öffentlichkeitsarbeit',
+    bildAlt: 'Arbeitsgruppen in PulseDeck: Festausschuss, Jugendabteilung, Öffentlichkeitsarbeit, Platz & Technik',
     handbuch: '/handbuch/mitglieder-gruppen',
     seoTitel: 'Arbeitsgruppen im Verein organisieren',
   },

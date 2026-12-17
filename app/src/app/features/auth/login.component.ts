@@ -29,8 +29,8 @@ type LoginStep = 'email' | 'password' | 'invitation-sent' | 'not-found';
     <div class="min-h-screen flex items-center justify-center bg-[var(--color-bg)] px-4">
       <!-- Subtle Background Gradient -->
       <div class="fixed inset-0 z-0 opacity-40">
-         <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-linke/10 blur-[150px]"></div>
-         <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-linke-dark/10 blur-[150px]"></div>
+         <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-v-pink/25 blur-[150px]"></div>
+         <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-v-teal/20 blur-[150px]"></div>
       </div>
 
       <div class="relative z-10 w-full max-w-sm">
@@ -39,10 +39,7 @@ type LoginStep = 'email' | 'password' | 'invitation-sent' | 'not-found';
           
           <!-- Logo & Header -->
           <div class="flex flex-col items-center mb-8">
-            <div class="mb-4 rounded-2xl shadow-lg shadow-linke/20 ring-4 ring-linke/5">
-              <app-pulse-logo [groesse]="64" />
-            </div>
-            <h1 class="text-2xl font-bold text-[var(--color-text)] mb-1">PulseDeck</h1>
+            <h1 class="mb-3"><app-pulse-logo [groesse]="40" /></h1>
             <p class="text-[var(--color-text-muted)] text-sm">Melde dich an, um fortzufahren</p>
           </div>
 

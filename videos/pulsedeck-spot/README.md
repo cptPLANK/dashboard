@@ -9,14 +9,14 @@ die echte Oberfläche der App, das Original-Logo. Gebaut mit [HyperFrames](https
 | # | Szene | Sprechertext | Was man sieht |
 |---|-------|--------------|---------------|
 | 1 | Chaos | Samstag ist Sommerfest. Und im Vereinschat? Dreihundert Nachrichten. Wer grillt? Wo ist das PDF? Und wer kommt eigentlich? | Gruppenchat läuft über, Benachrichtigungen stapeln sich, „300“ ungelesen, Fragen mit roten Markierungen, eine Kritzellinie wächst durchs Bild |
-| 2 | Durchatmen | Durchatmen. Das ist PulseDeck. | Alles fällt in sich zusammen, die Kritzellinie glättet sich, schlägt als Puls aus und wird zum Logo |
+| 2 | Durchatmen | Durchatmen. Das ist PulseDeck. | Alles fällt in sich zusammen, die Kritzellinie glättet sich, schlägt als Puls aus und mündet ins P der Marke |
 | 3 | Claim | Euer Chat bleibt. Das Chaos geht. | Derselbe Chat, jetzt ruhig, mit PulseDeck-Link; „Chaos“ wird durchgestrichen |
 | 4 | Feed | Wichtiges steht im Feed und bleibt dort. Dazu Umfragen, Newsletter und Push aufs Handy, wenn es zählt. | Nachgebauter Feed „Aktuelles“, angepinnte Umfrage, Balken füllen sich, Newsletter, Push auf dem Sperrbildschirm |
 | 5 | Schichten | Termin anlegen, Schichten festlegen, Link in eure Gruppe teilen. Jeder trägt sich selbst ein. Ein Klick, Schicht besetzt. | Die drei Schritte der Website, Termin und Schichtkarten wie in der App, Link landet im Gruppenchat, Avatare tragen sich ein, „Schicht voll“ |
 | 6 | Aktivieren | So werden aus Mitgliedern Aktive: mit Onboarding-Quest, Mikrotasks und Schichten, die zu ihren Fähigkeiten passen. | Mitglieder-Symbole leuchten auf, Dashboard mit Onboarding-Quest (20 % → 100 %), Mikrotasks, passende Skills |
 | 7 | Wissen | Euer Wissen bleibt: in Wiki, Dateien und Arbeitsgruppen. Auf Wunsch kennt ein KI-Assistent eure Dokumente. | Wiki „Sommerfest von A bis Z“, Dateien mit Sichtbarkeit, Arbeitsgruppen, der PulseDeck AI Agent beantwortet eine Frage aus dem Wiki |
 | 8 | Vertrauen | Gehostet in Deutschland. Keine Telefonnummern, kein Tracking, Open Source. | Vier Kacheln mit eigenen Strichskizzen |
-| 9 | Abschluss | PulseDeck. Endlich Mitglieder nachhaltig aktivieren und informieren. Jetzt kostenlos starten, auf pulsedeck.de. | Logo, „Mitglieder aktivieren. Nachhaltig informieren.“, „Kostenlos starten“, Early Access, zwei Herzschläge |
+| 9 | Abschluss | PulseDeck. Endlich Mitglieder nachhaltig aktivieren und informieren. Jetzt kostenlos starten, auf pulsedeck.de. | Die Marke zeichnet sich selbst, „Mitglieder aktivieren. Nachhaltig informieren.“, „Kostenlos starten“, Early Access, zwei Herzschläge |
 
 Jede Aussage ist belegt: Handbuch (`website/src/content/handbook/`), Funktionsseiten (`website/src/data/funktionen.ts`),
 Vertrauensaussagen (`website/src/data/vertrauen.ts`), Dashboard, Onboarding-Quest und Mikrotasks im App-Code
@@ -27,13 +27,16 @@ Vertrauensaussagen (`website/src/data/vertrauen.ts`), Dashboard, Onboarding-Ques
 - **Farben und Schrift** aus `app/src/styles.css`, `app/tailwind.config.js` und `website/src/styles/global.css`:
   Grund `#050505`, Flächen `#0f0f0f`/`#141414`/`#1c1c1c`, Rot `#ff0000`/`#e00000`/`#ff5050`, Türkis `#00b19c`,
   Indigo-Verlauf der Quest. Schrift Inter (wie in den Screenshots), Icons PrimeIcons 7 wie in der App.
-- **Logo**: `assets/brand/pulsedeck-icon.svg` ist die Original-Datei aus `website/public/favicon.svg` (identisch mit
-  `app/public/favicon.svg`), die Wortmarke wie in App und Website in Inter Bold.
+- **Logo**: Marke und Lockup wie in `app/src/app/shared/components/pulse-logo.component.ts` (Linie mit zwei Kehren, die ins P
+  mündet; Verlauf Koralle `#ff8a5c` → Rot `#ff4757` → Pink `#ff5fa2`; Name in Inter Bold mit 0,68 h, Abstand 0,3 h, nur nebeneinander)
+  im Wendepunkt, in der Seitenleiste des Feeds und im Abschluss. `assets/brand/pulsedeck-icon.svg` ist das App-Icon wie in
+  `app/public/icons/` (dunkle Kachel mit der kompakten Marke) für Link-Vorschau und Push.
 - **Oberfläche**: in HTML nachgebaut nach den Screenshots in `website/src/assets/screenshots/` und den Angular-Templates,
   keine eingefügten Bilder.
 - **Illustrationen**: Kritzellinie, Markierungen, Sommerfest-Skizze (Zelt, Wimpel, Grill), Schlüssel, Kachel-Skizzen
   und Mitglieder-Symbole sind eigene SVG-Strichzeichnungen im Strichstil der Marke.
-- **Leitmotiv**: die Pulslinie aus dem Logo. Sie beginnt als Chaos-Kritzelei, wird zum Logo und zieht als Übergang durch den Spot.
+- **Leitmotiv**: die Pulslinie. Sie beginnt als Chaos-Kritzelei, schlägt als Herzschlag aus, zieht sich im Wendepunkt zusammen und
+  mündet ins P der Marke (`markenPunkte` in `assets/spot.js` tastet dafür den Markenpfad ab); als Übergang zieht sie durch den Spot.
 
 ## Ton
 

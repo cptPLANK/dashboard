@@ -62,9 +62,9 @@
             <div
                 class="bg-[var(--color-surface-raised)] rounded-lg p-2 hover:bg-[var(--color-surface-overlay)] transition-colors cursor-pointer group border border-[var(--color-border)] hover:border-teal/30">
                 <div class="flex items-start gap-2">
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        [class]="'bg-' + event.color + '-500/20'">
-                        <i class="pi {{event.icon}} text-xs" [class]="'text-' + event.color + '-400'"></i>
+                    <div class="kachel w-8 h-8 !rounded-lg"
+                        [class.verlauf-teal]="event.color === 'teal'" [class.verlauf-org]="event.color !== 'teal'">
+                        <i class="pi {{ event.icon }} text-xs"></i>
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-1">
@@ -100,7 +100,7 @@
         <!-- Chatbot Header -->
         <div class="p-3 border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] flex items-center justify-between flex-shrink-0">
             <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet-500 to-blue-500 flex items-center justify-center text-white shadow-sm">
+                <div class="w-7 h-7 rounded-lg verlauf-violett flex items-center justify-center text-white shadow-sm">
                     <i class="pi pi-sparkles text-xs animate-pulse"></i>
                 </div>
                 <div>
@@ -133,7 +133,7 @@
                 @if (msg.role === 'assistant') {
                     <div class="flex gap-2.5 items-start w-full animate-fadeIn">
                         <!-- AI Sparkle Avatar -->
-                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-violet-500 via-pink-500 to-blue-500 flex items-center justify-center text-white flex-shrink-0 shadow-sm mt-0.5">
+                        <div class="w-6 h-6 rounded-full verlauf-violett flex items-center justify-center text-white flex-shrink-0 shadow-sm mt-0.5">
                             <i class="pi pi-sparkles text-[10px]"></i>
                         </div>
                         <!-- AI Response content -->
@@ -149,7 +149,7 @@
             <!-- Loading Indicator -->
             @if (chatbotService.isLoading()) {
                 <div class="flex gap-2.5 items-start w-full animate-fadeIn">
-                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-violet-500 via-pink-500 to-blue-500 flex items-center justify-center text-white flex-shrink-0 shadow-sm animate-pulse">
+                    <div class="w-6 h-6 rounded-full verlauf-violett flex items-center justify-center text-white flex-shrink-0 shadow-sm animate-pulse">
                         <i class="pi pi-sparkles text-[10px]"></i>
                     </div>
                     <div class="flex gap-1 items-center py-2">
@@ -193,7 +193,7 @@
                     [disabled]="chatbotService.isLoading()" />
                 
                 <button 
-                    class="absolute right-2 w-7 h-7 flex items-center justify-center rounded-lg bg-gradient-to-tr from-violet-600 to-blue-600 text-white hover:opacity-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-md"
+                    class="absolute right-2 w-7 h-7 flex items-center justify-center rounded-lg verlauf-violett text-white hover:opacity-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-md"
                     (click)="sendChatMessage()"
                     [disabled]="!chatNewMessage.trim() || chatbotService.isLoading()">
                     <i class="pi pi-send text-[9px]"></i>

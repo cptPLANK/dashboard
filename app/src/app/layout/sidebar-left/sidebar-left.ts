@@ -6,6 +6,7 @@ import { ThemeService } from '../../shared/services/theme.service';
 import { OrganizationService } from '../../shared/services/organization.service';
 import { PulseLogoComponent } from '../../shared/components/pulse-logo.component';
 import { OPEN_BOOKING_REQUESTS } from '../../shared/booking/open-booking-requests';
+import { avatarVerlauf } from '../../shared/theme/avatar-verlauf';
 
 @Component({
   selector: 'app-sidebar-left',
@@ -15,6 +16,8 @@ import { OPEN_BOOKING_REQUESTS } from '../../shared/booking/open-booking-request
   styleUrl: './sidebar-left.css',
 })
 export class SidebarLeft {
+  /** Avatar-Hintergrund ohne Bild (Verlauf aus der Website-Palette), wie in der Mitgliederliste */
+  readonly avatarVerlauf = avatarVerlauf;
   public auth = inject(AuthService);
   public theme = inject(ThemeService);
   public orgService = inject(OrganizationService);

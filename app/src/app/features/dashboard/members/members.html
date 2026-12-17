@@ -108,8 +108,8 @@
             <div class="p-3 flex items-center gap-3" (click)="toggleRow(member)">
 
                 <!-- Avatar -->
-                <div class="w-10 h-10 rounded-full flex items-center justify-center text-[var(--color-text)] text-sm font-bold flex-shrink-0"
-                    [style.background-color]="getAvatarColor(member.name)">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
+                    [style.background]="getAvatarColor(member.name)">
                     {{getInitials(member.name)}}
                 </div>
 
@@ -261,7 +261,7 @@
                     <td>
                         <div class="flex items-center gap-2">
                             <p-avatar [label]="getInitials(member.name)" shape="circle"
-                                [style]="{'background-color': getAvatarColor(member.name), 'color': '#ffffff'}" />
+                                [style]="{'background': getAvatarColor(member.name), 'color': '#ffffff'}" />
                             <div class="flex flex-col min-w-0">
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-medium

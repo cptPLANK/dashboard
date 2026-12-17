@@ -35,6 +35,7 @@ import { SkillService, Skill } from '../../../shared/services/skill.service';
 import { OrganizationService } from '../../../shared/services/organization.service';
 import { RolesService } from '../../../shared/services/roles.service';
 import { MultiSelectModule } from 'primeng/multiselect';
+import { avatarVerlauf } from '../../../shared/theme/avatar-verlauf';
 
 @Component({
   selector: 'app-members',
@@ -430,13 +431,9 @@ export class MembersComponent implements OnInit {
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   }
 
+  /** Hintergrund (Verlauf aus der Website-Palette) für Avatare ohne Bild */
   getAvatarColor(name: string): string {
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const c = (hash & 0x00FFFFFF).toString(16).toUpperCase();
-    return '#' + '00000'.substring(0, 6 - c.length) + c;
+    return avatarVerlauf(name);
   }
 
   getMemberSkills(memberId: string | undefined): Skill[] {

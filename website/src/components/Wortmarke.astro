@@ -1,6 +1,6 @@
 ---
 /**
- * Große Wortmarke am Fuß jeder Seite. Beim Hineinscrollen zeichnet sich die Pulslinie aus dem Logo von links nach rechts,
+ * Große Wortmarke am Fuß jeder Seite. Beim Hineinscrollen zeichnet sich eine Pulslinie von links nach rechts,
  * die Buchstaben steigen im Takt der Linie von unten auf, am Ende schlägt das Wort einmal wie ein Herz.
  * Auslöser ist public/js/bewegung.js (Klassen .bereit / .sichtbar); ohne Script oder bei reduzierter Bewegung steht alles still da.
  * Dekorativ: Der Name steht im Footer als Text.
@@ -9,7 +9,7 @@ import { WORTMARKE, WORTMARKE_BREITE } from '../data/wortmarke';
 
 const { von, bis } = WORTMARKE_BREITE;
 const breite = bis - von;
-// Pulslinie oberhalb der Buchstaben: flach, zwei Herzschläge in der Form des Logos (Logo-Pfad × 2,4)
+// Pulslinie oberhalb der Buchstaben: flach, zwei Herzschläge (Zacke hoch, tief, zurück zur Grundlinie)
 const y = -1850;
 const schlag = (x: number) => `H${x}L${x + 86} ${y - 250}L${x + 221} ${y + 211}L${x + 326} ${y - 134}L${x + 394} ${y}`;
 // Herzschläge anteilig über dem Wort (über dem „u“ und zwischen „D“ und „e“), damit sie bei anderer Schrift mitwandern

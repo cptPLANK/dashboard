@@ -11,11 +11,15 @@
   const TAU = Math.PI * 2;
 
   // ---------- Pulslinie: vier Zustände mit gleicher Punktzahl, damit GSAP die Pfade direkt interpoliert ----------
-  const LOGO = [[88, 272], [176, 272], [212, 168], [268, 360], [312, 216], [340, 272], [424, 272]];
+  // Herzschlag-Ausschlag des Leitmotivs (Koordinaten wie ein 512er-Icon, Mittellinie bei 272)
+  const EKG = [[88, 272], [176, 272], [212, 168], [268, 360], [312, 216], [340, 272], [424, 272]];
   const BIG_K = 3.4;
   const big = (p) => [960 + (p[0] - 256) * BIG_K, 540 + (p[1] - 272) * BIG_K];
-  const BIG = [[-60, 540], ...LOGO.map(big), [1980, 540]];
+  const BIG = [[-60, 540], ...EKG.map(big), [1980, 540]];
   const N = 240;
+  // Marke: der Puls mündet ins P (Pfad und viewBox wie app/src/app/shared/components/pulse-logo.component.ts)
+  const MARKE_D = 'M1 19.6H3.6A3.2 3.2 0 0 0 6.8 16.4V13A3.2 3.2 0 0 1 13.2 13V16.4A3.2 3.2 0 0 0 19.6 16.4V9.6A3.2 3.2 0 0 1 26 9.6V16.4A3.2 3.2 0 0 0 32.4 16.4V5.6A3.2 3.2 0 0 1 35.6 2.4H35.8A7 7 0 0 1 35.8 16.4H32.4V27';
+  const MARKE_BOX = { x: -1, y: 0.4, h: 28.6 };
 
   // Punkte gleichmäßig über die Strecken verteilen, Ecken exakt behalten
   function resample(poly, n) {
@@ -37,12 +41,20 @@
   }
   const bigPts = resample(BIG, N);
   const flatPts = bigPts.map((p) => [p[0], 540]);
-  const MARK = { x: 455, y: 430, s: 220 };
-  const iconPts = bigPts.map(([X, Y]) => {
-    const x = Math.min(424, Math.max(88, 256 + (X - 960) / BIG_K));
-    const y = X < 388 || X > 1532 ? 272 : 272 + (Y - 540) / BIG_K;
-    return [MARK.x + (x * MARK.s) / 512, MARK.y + (y * MARK.s) / 512];
-  });
+  // N Punkte gleichmäßig entlang des Markenpfads, in Bildschirmkoordinaten des gemessenen Marken-Rechtecks
+  function markenPunkte(box) {
+    const pfad = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pfad.setAttribute('d', MARKE_D);
+    document.querySelector('#pulse-svg').appendChild(pfad);
+    const laenge = pfad.getTotalLength();
+    const k = box.h / MARKE_BOX.h;
+    const pts = Array.from({ length: N }, (_, i) => {
+      const q = pfad.getPointAtLength((laenge * i) / (N - 1));
+      return [box.x + (q.x - MARKE_BOX.x) * k, box.y + (q.y - MARKE_BOX.y) * k];
+    });
+    pfad.remove();
+    return { pts, k };
+  }
   // Chaos: verknotete Linie, die sich trotzdem von links nach rechts bewegt (deterministisch, ohne Zufall)
   const scribblePts = flatPts.map((_, i) => {
     const u = i / (N - 1);
@@ -78,6 +90,7 @@
     const shiftsCam = $('#shifts-cam');
     const linkBtn = offsetIn($('#ev-btn-link'), shiftsCam);
     const joinA = offsetIn($('#sa-join'), shiftsCam);
+    const turnMark = offsetIn($('#turn-mark'), $('#s-turn'));
     scenes.forEach((el, i) => {
       const [d, dp, v, vp] = saved[i];
       if (d) el.style.setProperty('display', d, dp); else el.style.removeProperty('display');
@@ -186,14 +199,19 @@
 
     tl.to('#pulse-path, #pulse-glow', { attr: { d: toD(bigPts) }, duration: 0.34, ease: 'expo.out' }, tBr - 0.3);
     tl.fromTo('#flash', { opacity: 0 }, { opacity: 0.12, duration: 0.06, yoyo: true, repeat: 1, ease: 'none' }, tBr - 0.06);
-    tl.to('#pulse-path, #pulse-glow', { attr: { d: toD(iconPts) }, duration: 0.62, ease: 'power3.inOut' }, tBr + 0.14);
-    tl.to('#pulse-path', { stroke: '#ffffff', strokeWidth: (44 * MARK.s) / 512, duration: 0.5, ease: 'power2.inOut' }, tBr + 0.2);
+    // Der Puls zieht sich zusammen und mündet ins P; dabei blendet eine deckungsgleiche Linie den Verlauf der Marke ein
+    const { pts: iconPts, k: markK } = markenPunkte(turnMark);
+    $('#lg-puls').setAttribute('x1', r1(turnMark.x));
+    $('#lg-puls').setAttribute('x2', r1(turnMark.x + 45.8 * markK));
+    tl.set('#pulse-verlauf', { opacity: 0, attr: { d: toD(bigPts) } }, 0);
+    tl.to('#pulse-path, #pulse-glow, #pulse-verlauf', { attr: { d: toD(iconPts) }, duration: 0.62, ease: 'power3.inOut' }, tBr + 0.14);
+    tl.to('#pulse-path', { stroke: '#ff4757', strokeWidth: 4 * markK, duration: 0.5, ease: 'power2.inOut' }, tBr + 0.2);
+    tl.fromTo('#pulse-verlauf', { opacity: 0, strokeWidth: 10 }, { opacity: 1, strokeWidth: 4 * markK, duration: 0.5, ease: 'power2.inOut', immediateRender: false }, tBr + 0.2);
     tl.to('#pulse-glow', { opacity: 0, duration: 0.4 }, tBr + 0.3);
-    tl.fromTo('#turn-rect', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'back.out(1.5)' }, tBr + 0.3);
     tl.set('#turn-icon-line', { opacity: 0 }, 0);
     tl.set('#turn-icon-line', { opacity: 1 }, tBr + 0.8);
-    tl.set('#pulse-path', { opacity: 0 }, tBr + 0.8);
-    tl.fromTo('#turn-word', { xPercent: -105 }, { xPercent: 0, duration: 0.75, ease: 'expo.out' }, tBr + 0.42);
+    tl.set('#pulse-path, #pulse-verlauf', { opacity: 0 }, tBr + 0.8);
+    tl.fromTo('#turn-word', { xPercent: -105 }, { xPercent: 0, duration: 0.75, ease: 'expo.out' }, tBr + 0.56);
     tl.to('#turn-logo', { y: -70, scale: 0.86, opacity: 0, duration: 0.45, ease: 'power3.in', transformOrigin: '50% 50%' }, C['claim.start'] - 0.42);
 
     // =====================================================================
@@ -447,8 +465,9 @@
     // 9 Abschluss
     // =====================================================================
     const tB = C['cta.brand'];
-    tl.fromTo('#cta-logo .logo-mark', { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.75, ease: 'back.out(1.6)' }, tB - 0.3);
-    tl.fromTo('#cta-icon-line', { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 0.6, ease: 'power2.inOut' }, tB - 0.1);
+    // Die Marke zeichnet sich selbst: der Puls läuft von links ins P
+    tl.fromTo('#cta-logo .logo-mark', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' }, tB - 0.3);
+    tl.fromTo('#cta-icon-line', { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 0.8, ease: 'power2.inOut' }, tB - 0.3);
     tl.fromTo('#cta-word', { opacity: 0, x: -40, clipPath: 'inset(0% 100% 0% 0%)' }, { opacity: 1, x: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'expo.out' }, tB + 0.1);
     tl.fromTo('#cta-l1', { yPercent: 115 }, { yPercent: 0, duration: 0.65, ease: 'expo.out' }, C['cta.mitglieder'] - 0.1);
     tl.fromTo('#cta-l2', { yPercent: 115 }, { yPercent: 0, duration: 0.65, ease: 'expo.out' }, C['cta.info'] - 0.15);

@@ -22,8 +22,7 @@
 .kopf.gescrollt { border-bottom-color: var(--color-border); }
 
 .kopf-leiste { height: 4rem; display: flex; align-items: center; }
-.kopf-logo { display: flex; align-items: center; gap: 0.625rem; flex-shrink: 0; }
-.kopf-logo > span { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+.kopf-logo { display: flex; align-items: center; flex-shrink: 0; }
 .kopf-nav { flex: 1; min-width: 0; }
 
 .kopf-knopf {

@@ -81,17 +81,16 @@
         </div>
       </section>
 
-      <!-- 2 Durchatmen: die Chaoslinie wird zum Puls, der Puls zum Logo -->
+      <!-- 2 Durchatmen: die Chaoslinie wird zum Puls, der Puls mündet ins P der Marke -->
       <section id="s-turn" class="clip scene" data-scene="turn" data-start="9.853" data-duration="4.87" data-track-index="2">
         <div id="turn-breathe">Durchatmen.</div>
         <div id="turn-logo" class="logo">
           <div id="turn-mark" class="logo-mark">
-            <svg viewBox="0 0 512 512">
+            <svg viewBox="-1 0.4 45.8 28.6">
               <defs>
-                <linearGradient id="lg-turn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2a2a" /><stop offset="1" stop-color="#b80000" /></linearGradient>
+                <linearGradient id="lg-turn" gradientUnits="userSpaceOnUse" x1="-1" y1="0" x2="44.8" y2="0"><stop offset="0" stop-color="#ff8a5c" /><stop offset="0.5" stop-color="#ff4757" /><stop offset="1" stop-color="#ff5fa2" /></linearGradient>
               </defs>
-              <rect id="turn-rect" width="512" height="512" rx="112" fill="url(#lg-turn)" />
-              <path id="turn-icon-line" d="M88 272H176L212 168L268 360L312 216L340 272H424" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="turn-icon-line" d="M1 19.6H3.6A3.2 3.2 0 0 0 6.8 16.4V13A3.2 3.2 0 0 1 13.2 13V16.4A3.2 3.2 0 0 0 19.6 16.4V9.6A3.2 3.2 0 0 1 26 9.6V16.4A3.2 3.2 0 0 0 32.4 16.4V5.6A3.2 3.2 0 0 1 35.6 2.4H35.8A7 7 0 0 1 35.8 16.4H32.4V27" fill="none" stroke="url(#lg-turn)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <div class="logo-word-mask"><div id="turn-word" class="logo-word">PulseDeck</div></div>
@@ -151,7 +150,7 @@
             <div class="win-bar"><i></i><i></i><i></i><span>app.pulsedeck.de</span></div>
             <div class="app">
               <div class="side">
-                <div class="side-logo">PulseDeck</div>
+                <div class="side-logo"><svg viewBox="-1 0.4 45.8 28.6"><defs><linearGradient id="lg-side" gradientUnits="userSpaceOnUse" x1="-1" y1="0" x2="44.8" y2="0"><stop offset="0" stop-color="#ff8a5c" /><stop offset="0.5" stop-color="#ff4757" /><stop offset="1" stop-color="#ff5fa2" /></linearGradient></defs><path d="M1 19.6H3.6A3.2 3.2 0 0 0 6.8 16.4V13A3.2 3.2 0 0 1 13.2 13V16.4A3.2 3.2 0 0 0 19.6 16.4V9.6A3.2 3.2 0 0 1 26 9.6V16.4A3.2 3.2 0 0 0 32.4 16.4V5.6A3.2 3.2 0 0 1 35.6 2.4H35.8A7 7 0 0 1 35.8 16.4H32.4V27" fill="none" stroke="url(#lg-side)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>PulseDeck</div>
                 <div class="org"><i class="pi pi-building"></i><b>TSV Musterstadt e. V.</b></div>
                 <div class="nav"><i class="pi pi-home"></i>Dashboard</div>
                 <div class="nav on"><i class="pi pi-megaphone"></i>Aktuelles</div>
@@ -430,12 +429,11 @@
           <svg id="cta-ecg" class="layer" viewBox="0 0 1920 1080"><path id="cta-ecg-path" d="M-60 540 L1980 540" /></svg>
           <div id="cta-logo" class="logo">
             <div class="logo-mark">
-              <svg viewBox="0 0 512 512">
+              <svg viewBox="-1 0.4 45.8 28.6">
                 <defs>
-                  <linearGradient id="lg-cta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2a2a" /><stop offset="1" stop-color="#b80000" /></linearGradient>
+                  <linearGradient id="lg-cta" gradientUnits="userSpaceOnUse" x1="-1" y1="0" x2="44.8" y2="0"><stop offset="0" stop-color="#ff8a5c" /><stop offset="0.5" stop-color="#ff4757" /><stop offset="1" stop-color="#ff5fa2" /></linearGradient>
                 </defs>
-                <rect width="512" height="512" rx="112" fill="url(#lg-cta)" />
-                <path id="cta-icon-line" d="M88 272H176L212 168L268 360L312 216L340 272H424" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+                <path id="cta-icon-line" d="M1 19.6H3.6A3.2 3.2 0 0 0 6.8 16.4V13A3.2 3.2 0 0 1 13.2 13V16.4A3.2 3.2 0 0 0 19.6 16.4V9.6A3.2 3.2 0 0 1 26 9.6V16.4A3.2 3.2 0 0 0 32.4 16.4V5.6A3.2 3.2 0 0 1 35.6 2.4H35.8A7 7 0 0 1 35.8 16.4H32.4V27" fill="none" stroke="url(#lg-cta)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
             <div class="logo-word" id="cta-word">PulseDeck</div>
@@ -452,10 +450,15 @@
         </div>
       </section>
 
-      <!-- Leitmotiv über allen Szenen: die Pulslinie aus dem Logo -->
+      <!-- Leitmotiv über allen Szenen: die Pulslinie, die im Wendepunkt ins P der Marke mündet -->
       <svg id="pulse-svg" class="layer" viewBox="0 0 1920 1080">
+        <defs>
+          <!-- Verlauf der Marke; x1/x2 setzt spot.js auf die gemessene Lage von #turn-mark -->
+          <linearGradient id="lg-puls" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="0"><stop offset="0" stop-color="#ff8a5c" /><stop offset="0.5" stop-color="#ff4757" /><stop offset="1" stop-color="#ff5fa2" /></linearGradient>
+        </defs>
         <path id="pulse-glow" d="M-60 540 L1980 540" />
         <path id="pulse-path" d="M-60 540 L1980 540" />
+        <path id="pulse-verlauf" d="M-60 540 L1980 540" />
         <path id="wipe-path" d="M-60 540 L1980 540" />
       </svg>
       <svg id="grain" class="layer" viewBox="0 0 1920 1080" preserveAspectRatio="none">

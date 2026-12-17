@@ -195,18 +195,21 @@ html, body {
 
 /* ---------- Szene 2: Wendepunkt / Logo ---------- */
 #turn-breathe { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 64px; font-weight: 600; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.92); padding-left: 0.32em; }
-.logo { position: absolute; display: flex; align-items: center; gap: 40px; }
-.logo-mark { position: relative; width: 220px; height: 220px; flex: none; }
+/* Lockup nach den Markenregeln (app/src/app/shared/components/pulse-logo.component.ts): Marke h hoch, Seitenverhältnis 45,8 : 28,6,
+   Name in Inter Bold mit 0,68 h, Abstand 0,3 h, immer nebeneinander */
+.logo { position: absolute; display: flex; align-items: center; }
+.logo-mark { position: relative; flex: none; }
 .logo-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.logo-word { font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
-#turn-logo { left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
-#turn-mark { position: absolute; left: 455px; top: 430px; }
-#turn-logo .logo-word-mask { position: absolute; left: 715px; top: 452px; }
-#turn-logo .logo-word-mask { overflow: hidden; padding: 10px 20px 18px 0; }
+.logo-word { font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+#turn-logo { left: 0; top: 0; width: 1920px; height: 1080px; justify-content: center; gap: 57px; }
+#turn-mark { width: 304px; height: 190px; }
+#turn-logo .logo-word { font-size: 129px; }
+#turn-logo .logo-word-mask { overflow: hidden; padding: 14px 20px 14px 0; margin-right: -20px; }
 
 /* Pulslinie (Leitmotiv, Logo-Polylinie) */
 #pulse-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
 #pulse-path { fill: none; stroke: #ff1f1f; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+#pulse-verlauf { fill: none; stroke: url(#lg-puls); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
 #pulse-glow { fill: none; stroke: rgba(255, 30, 30, 0.45); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; filter: blur(14px); }
 #wipe-path { fill: none; stroke: #ff2020; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.9)); }
 #scribble-path { fill: none; stroke: rgba(255, 20, 20, 0.62); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
@@ -230,7 +233,8 @@ html, body {
 .win-bar span { margin-left: 14px; font-size: 15px; color: var(--muted); }
 .app { display: grid; grid-template-columns: 300px 1fr; height: calc(100% - 46px); }
 .side { background: var(--surface); border-right: 1px solid var(--border); padding: 26px 18px; display: flex; flex-direction: column; gap: 6px; }
-.side-logo { font-size: 30px; font-weight: 700; color: var(--red); padding: 0 10px 14px; letter-spacing: -0.01em; }
+.side-logo { display: flex; align-items: center; gap: 11px; font-size: 24.5px; font-weight: 700; color: #fff; padding: 0 10px 16px; letter-spacing: -0.025em; line-height: 1; }
+.side-logo svg { width: 58px; height: 36px; flex: none; overflow: visible; }
 .org { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--overlay); border: 1px solid var(--border); margin-bottom: 14px; }
 .org i { width: 40px; height: 40px; border-radius: 10px; background: rgba(0, 177, 156, 0.1); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 18px; }
 .org b { font-size: 17px; font-weight: 700; }
@@ -431,9 +435,9 @@ html, body {
 
 /* ---------- Szene 9: Abschluss ---------- */
 #cta-ecg-path { fill: none; stroke: rgba(255, 40, 40, 0.5); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.6)); }
-#cta-logo { left: 0; top: 190px; width: 1920px; justify-content: center; gap: 34px; }
-#cta-logo .logo-mark { width: 150px; height: 150px; }
-#cta-logo .logo-word { font-size: 112px; }
+#cta-logo { left: 0; top: 190px; width: 1920px; justify-content: center; gap: 44px; }
+#cta-logo .logo-mark { width: 237px; height: 148px; }
+#cta-logo .logo-word { font-size: 101px; }
 #cta-claim { position: absolute; left: 0; right: 0; top: 420px; text-align: center; }
 #cta-claim .display { font-size: 100px; }
 #cta-claim .display + .display { margin-top: 8px; }

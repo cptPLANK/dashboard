@@ -19,8 +19,8 @@
             <img [src]="auth.currentMember()?.avatar_url" [alt]="auth.currentMember()?.name"
                 class="w-20 h-20 rounded-full object-cover border-2 border-linke/30" />
             } @else {
-            <div
-                class="w-20 h-20 rounded-full bg-linke/20 flex items-center justify-center text-linke text-2xl font-bold border-2 border-linke/30">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg"
+                [style.background]="avatarVerlauf(auth.currentMember()?.name)">
                 {{ getInitials() }}
             </div>
             }
@@ -196,8 +196,8 @@
                     <div class="flex items-center justify-between">
                         <div class="flex items-start gap-4">
                             <div
-                                class="w-10 h-10 rounded-full bg-[var(--color-surface-raised)] flex items-center justify-center border border-[var(--color-border)] shrink-0">
-                                <i class="pi pi-lock text-[var(--color-text-muted)]"></i>
+                                class="kachel verlauf-violett w-10 h-10">
+                                <i class="pi pi-lock"></i>
                             </div>
                             <div>
                                 <div class="font-medium text-[var(--color-text)]">
@@ -297,8 +297,8 @@
                     class="flex items-center justify-between p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-10 h-10 rounded-full bg-[var(--color-surface-raised)] flex items-center justify-center border border-[var(--color-border)] shrink-0">
-                            <i class="pi pi-bell text-[var(--color-text-muted)]"></i>
+                            class="kachel verlauf-sonne w-10 h-10">
+                            <i class="pi pi-bell"></i>
                         </div>
                         <div>
                             <div class="font-medium text-[var(--color-text)]">Browser-Benachrichtigungen</div>
@@ -345,8 +345,8 @@
                     class="flex items-center justify-between gap-4 p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-10 h-10 rounded-full bg-[var(--color-surface-raised)] flex items-center justify-center border border-[var(--color-border)] shrink-0">
-                            <i class="pi pi-download text-[var(--color-text-muted)]"></i>
+                            class="kachel verlauf-teal w-10 h-10">
+                            <i class="pi pi-download"></i>
                         </div>
                         <div>
                             <div class="font-medium text-[var(--color-text)]">Datenexport</div>

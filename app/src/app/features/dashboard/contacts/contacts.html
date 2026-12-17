@@ -30,7 +30,7 @@
     <!-- Empty State -->
     @if (contacts().length === 0) {
     <div class="text-center py-8">
-        <i class="pi pi-users text-4xl text-[var(--color-text-muted)] mb-3"></i>
+        <span class="kachel verlauf-rot w-14 h-14 !rounded-2xl mb-3"><i class="pi pi-users text-2xl"></i></span>
         <p class="text-[var(--color-text-muted)]">Keine Ansprechpartner gefunden.</p>
     </div>
     }
@@ -43,11 +43,12 @@
             <div class="flex gap-3">
                 <!-- Avatar (smaller on mobile) -->
                 <div
-                    class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-gray-700 flex items-center justify-center flex-shrink-0 border border-gray-600 overflow-hidden">
+                    class="w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden"
+                    [style.background]="avatarVerlauf(contact.name)">
                     @if (contact.image_url) {
                     <img [src]="contact.image_url" [alt]="contact.name" class="w-full h-full object-cover">
                     } @else {
-                    <i class="pi pi-user text-lg md:text-2xl text-[var(--color-text-muted)]"></i>
+                    <i class="pi pi-user text-lg md:text-2xl text-white"></i>
                     }
                 </div>
 

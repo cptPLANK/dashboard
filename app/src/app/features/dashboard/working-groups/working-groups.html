@@ -61,8 +61,8 @@
             <div class="p-3 cursor-pointer" (click)="toggleExpand(group.id!)">
                 <div class="flex items-center gap-3">
                     <!-- Avatar -->
-                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--color-text)] text-sm font-bold flex-shrink-0"
-                        [style.background-color]="getAvatarColor(group.name)">
+                    <div class="kachel w-10 h-10 text-sm font-bold"
+                        [style.background]="getAvatarColor(group.name)">
                         {{getInitials(group.name)}}
                     </div>
 
@@ -271,7 +271,7 @@
         </div>
         } @empty {
         <div class="text-center py-8 text-[var(--color-text-muted)]">
-            <i class="pi pi-users text-3xl mb-2"></i>
+            <span class="kachel verlauf-violett w-12 h-12 !rounded-2xl mb-2"><i class="pi pi-users text-xl"></i></span>
             @if (selectedCategoryFilters().size > 0) {
             <p class="text-sm">Keine Gruppen in den gewählten Kategorien</p>
             <button class="mt-2 text-xs text-[var(--linke-rot)] underline" (click)="clearCategoryFilters()">
@@ -395,7 +395,7 @@
             class="flex items-center justify-between gap-3 p-3 bg-[var(--color-surface-raised)] rounded-lg border border-[var(--color-border)]">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                    [style.background-color]="getAvatarColor(member.name)">
+                    [style.background]="getAvatarColor(member.name)">
                     {{ getInitials(member.name) }}
                 </div>
                 <span class="text-sm font-medium text-[var(--color-text)] truncate">{{ member.name }}</span>

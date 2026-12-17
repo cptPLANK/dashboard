@@ -25,6 +25,7 @@ import { NotificationService } from '../../../shared/services/notification.servi
 
 import { RichTextRendererComponent } from '../../../shared/components/rich-text-renderer/rich-text-renderer.component';
 import { WorkingGroupsService } from '../../../shared/services/working-groups.service';
+import { avatarVerlauf } from '../../../shared/theme/avatar-verlauf';
 
 @Component({
     selector: 'app-feed',
@@ -46,6 +47,8 @@ import { WorkingGroupsService } from '../../../shared/services/working-groups.se
   `]
 })
 export class FeedComponent {
+    /** Avatar-Hintergrund ohne Bild (Verlauf aus der Website-Palette) */
+    readonly avatarVerlauf = avatarVerlauf;
     auth = inject(AuthService);
     permissions = inject(PermissionsService);
     feedService = inject(FeedService);

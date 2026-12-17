@@ -3,11 +3,11 @@
     <!-- Welcome Header -->
     @if (auth.isLoggedIn()) {
     <div
-        class="bg-gradient-to-r from-linke/10 via-teal/5 to-transparent rounded-xl p-4 md:p-6 border border-[var(--color-border)]">
+        class="flaeche-pastell rounded-xl p-4 md:p-6 border border-[var(--color-border)]">
         <div class="flex items-start justify-between">
             <div>
                 <h1 class="text-xl md:text-2xl font-bold text-[var(--color-text)]">
-                    {{ getGreeting() }}, {{ (auth.currentMember()?.name?.split(' '))?.[0] ?? 'Mitglied' }}!
+                    {{ getGreeting() }}, <span class="verlauf-text">{{ (auth.currentMember()?.name?.split(' '))?.[0] ?? 'Mitglied' }}</span>!
                 </h1>
                 <p class="text-[var(--color-text-muted)] text-sm mt-1">
                     {{ getMemberSinceText() }}
@@ -30,14 +30,14 @@
         class="bg-[var(--color-surface-raised)] rounded-2xl border border-[var(--color-border)] p-5 md:p-6 mb-6 shadow-xl overflow-hidden relative group">
         <!-- Decoration Glow -->
         <div
-            class="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/10 blur-[80px] rounded-full group-hover:bg-indigo-500/15 transition-colors">
+            class="absolute -top-24 -right-24 w-64 h-64 bg-v-violett/10 blur-[80px] rounded-full group-hover:bg-v-pink/15 transition-colors">
         </div>
 
         @if (!onboardingService.isComplete()) {
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 relative z-10">
             <div class="flex items-center gap-4">
                 <div
-                    class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    class="kachel verlauf-violett w-14 h-14 !rounded-2xl shadow-lg shadow-v-violett/25">
                     <i class="pi pi-compass text-white text-2xl animate-pulse"></i>
                 </div>
                 <div>
@@ -47,7 +47,7 @@
                 </div>
             </div>
             <div class="flex flex-col items-end">
-                <span class="text-2xl font-black text-indigo-500 italic">{{ onboardingService.progress() }}%</span>
+                <span class="text-2xl font-bold tracking-tight verlauf-text">{{ onboardingService.progress() }}%</span>
                 <span
                     class="text-[10px] uppercase font-bold tracking-[0.2em] text-[var(--color-text-muted)]">Fortschritt</span>
             </div>
@@ -56,7 +56,7 @@
         <!-- Progress Bar Premium -->
         <div
             class="w-full h-3 bg-[var(--color-surface-overlay)] rounded-full overflow-hidden mb-8 relative z-10 border border-[var(--color-border)]">
-            <div class="h-full bg-gradient-to-r from-indigo-600 via-purple-500 to-pink-500 rounded-full transition-all duration-1000 ease-out relative shadow-[0_0_15px_rgba(99,102,241,0.5)]"
+            <div class="h-full verlauf-puls rounded-full transition-all duration-1000 ease-out relative shadow-[0_0_15px_rgba(255,95,162,0.45)]"
                 [style.width.%]="onboardingService.progress()">
                 <div
                     class="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.2)_50%,transparent_75%)] bg-[length:50px_50px] animate-[slide_2s_linear_infinite]">
@@ -71,13 +71,13 @@
                 @if (step.link.startsWith('#')) {
                 <button (click)="handleMikrotask({id: step.key})"
                     class="w-full text-left flex flex-col items-center p-4 rounded-xl transition-all duration-300 border h-full"
-                    [class.bg-emerald-500/5]="step.completed" [class.border-emerald-500/20]="step.completed"
+                    [class.bg-v-teal/5]="step.completed" [class.border-v-teal/25]="step.completed"
                     [class.bg-[var(--color-surface-overlay)]]="!step.completed"
                     [class.border-[var(--color-border)]]="!step.completed"
-                    [class.hover:border-indigo-500/50]="!step.completed" [disabled]="step.completed">
+                    [class.hover:border-v-violett/50]="!step.completed" [disabled]="step.completed">
                     <div class="w-10 h-10 rounded-full flex items-center justify-center mb-3 transition-transform group-hover/step:scale-110"
-                        [class.bg-emerald-500]="step.completed" [class.shadow-lg]="step.completed"
-                        [class.shadow-emerald-500/30]="step.completed"
+                        [class.bg-v-teal]="step.completed" [class.shadow-lg]="step.completed"
+                        [class.shadow-v-teal/30]="step.completed"
                         [class.bg-[var(--color-border)]]="!step.completed">
                         @if (step.completed) {
                         <i class="pi pi-check text-white text-sm"></i>
@@ -88,7 +88,7 @@
                     <span class="text-xs font-bold text-center text-[var(--color-text)] leading-tight">{{ step.label
                         }}</span>
                     @if (step.completed) {
-                    <span class="text-[9px] text-emerald-500 font-medium mt-1 uppercase tracking-tighter">{{
+                    <span class="text-[9px] text-v-teal font-medium mt-1 uppercase tracking-tighter">{{
                         step.rewardLabel }}</span>
                     } @else {
                     <span
@@ -99,13 +99,13 @@
                 } @else {
                 <a [routerLink]="step.link"
                     class="w-full flex flex-col items-center p-4 rounded-xl transition-all duration-300 border h-full"
-                    [class.bg-emerald-500/5]="step.completed" [class.border-emerald-500/20]="step.completed"
+                    [class.bg-v-teal/5]="step.completed" [class.border-v-teal/25]="step.completed"
                     [class.bg-[var(--color-surface-overlay)]]="!step.completed"
                     [class.border-[var(--color-border)]]="!step.completed"
-                    [class.hover:border-indigo-500/50]="!step.completed" [class.pointer-events-none]="step.completed">
+                    [class.hover:border-v-violett/50]="!step.completed" [class.pointer-events-none]="step.completed">
                     <div class="w-10 h-10 rounded-full flex items-center justify-center mb-3 transition-transform group-hover/step:scale-110"
-                        [class.bg-emerald-500]="step.completed" [class.shadow-lg]="step.completed"
-                        [class.shadow-emerald-500/30]="step.completed"
+                        [class.bg-v-teal]="step.completed" [class.shadow-lg]="step.completed"
+                        [class.shadow-v-teal/30]="step.completed"
                         [class.bg-[var(--color-border)]]="!step.completed">
                         @if (step.completed) {
                         <i class="pi pi-check text-white text-sm"></i>
@@ -116,7 +116,7 @@
                     <span class="text-xs font-bold text-center text-[var(--color-text)] leading-tight">{{ step.label
                         }}</span>
                     @if (step.completed) {
-                    <span class="text-[9px] text-emerald-500 font-medium mt-1 uppercase tracking-tighter">{{
+                    <span class="text-[9px] text-v-teal font-medium mt-1 uppercase tracking-tighter">{{
                         step.rewardLabel }}</span>
                     } @else {
                     <span
@@ -131,7 +131,7 @@
         } @else {
         <div class="flex flex-col items-center py-6 text-center animate-[fadeIn_0.5s_ease-out]">
             <div
-                class="w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center shadow-2xl shadow-emerald-500/40 mb-4 animate-bounce">
+                class="w-20 h-20 verlauf-teal rounded-full flex items-center justify-center shadow-2xl shadow-v-teal/40 mb-4 animate-bounce">
                 <i class="pi pi-verified text-white text-4xl"></i>
             </div>
             <h2 class="text-2xl font-black text-[var(--color-text)]">Quest Abgeschlossen!</h2>
@@ -139,7 +139,7 @@
                 nun ein vollwertiges Mitglied der Community!</p>
             <div class="mt-6 flex gap-2">
                 <div
-                    class="px-4 py-2 bg-indigo-500/10 rounded-full text-indigo-500 text-xs font-bold border border-indigo-500/20">
+                    class="px-4 py-2 bg-v-violett/10 rounded-full text-v-violett text-xs font-bold border border-v-violett/25">
                     Level 1 Power-User
                 </div>
             </div>
@@ -154,8 +154,8 @@
     @if (auth.isLoggedIn() && mikrotaskService.tasks().length > 0) {
     <div class="bg-[var(--color-surface-raised)] rounded-xl border border-[var(--color-border)] p-4 md:p-5 shadow-sm">
         <div class="flex items-center gap-2 mb-4">
-            <div class="p-2 bg-indigo-500/10 rounded-lg">
-                <i class="pi pi-check-square text-indigo-500"></i>
+            <div class="kachel verlauf-violett p-2">
+                <i class="pi pi-check-square"></i>
             </div>
             <div>
                 <h3 class="font-semibold text-[var(--color-text)]">Deine Mikrotasks</h3>
@@ -209,8 +209,8 @@
                 class="bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent rounded-xl border border-orange-500/20 p-4 md:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                        <div class="p-2 bg-orange-500/20 rounded-lg">
-                            <i class="pi pi-bolt text-orange-500"></i>
+                        <div class="kachel verlauf-sonne p-2">
+                            <i class="pi pi-bolt"></i>
                         </div>
                         <div>
                             <h3 class="font-semibold text-[var(--color-text)]">Helfer gesucht!</h3>
@@ -291,8 +291,8 @@
             <div class="bg-[var(--color-surface-raised)] rounded-xl border border-[var(--color-border)] p-4 md:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                        <div class="p-2 bg-linke/10 rounded-lg">
-                            <i class="pi pi-briefcase text-linke"></i>
+                        <div class="kachel verlauf-org p-2">
+                            <i class="pi pi-briefcase"></i>
                         </div>
                         <h3 class="font-semibold text-[var(--color-text)]">Meine Gruppen</h3>
                     </div>
@@ -346,8 +346,8 @@
             <div class="bg-[var(--color-surface-raised)] rounded-xl border border-[var(--color-border)] p-4 md:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                        <div class="p-2 bg-teal/10 rounded-lg">
-                            <i class="pi pi-calendar text-teal"></i>
+                        <div class="kachel verlauf-teal p-2">
+                            <i class="pi pi-calendar"></i>
                         </div>
                         <h3 class="font-semibold text-[var(--color-text)]">Meine nächsten Termine</h3>
                     </div>
@@ -422,8 +422,8 @@
                 <a routerLink="members"
                     class="bg-[var(--color-surface-raised)] p-3 md:p-4 rounded-xl border border-[var(--color-border)] hover:border-linke/50 transition-colors cursor-pointer group shadow-sm">
                     <div class="flex items-center gap-3">
-                        <div class="p-2 md:p-3 bg-linke/10 rounded-lg group-hover:bg-linke/20 transition-colors">
-                            <i class="pi pi-users text-lg md:text-xl text-linke"></i>
+                        <div class="kachel verlauf-org p-2 md:p-3">
+                            <i class="pi pi-users text-lg md:text-xl"></i>
                         </div>
                         <div class="flex-1">
                             <div class="text-xl md:text-2xl font-bold text-[var(--color-text)]">
@@ -433,7 +433,7 @@
                         </div>
                         @if (statsService.stats()?.activeMembers) {
                         <div class="text-right hidden md:block">
-                            <span class="text-xs font-medium text-teal">
+                            <span class="text-xs font-medium text-v-teal">
                                 {{ statsService.stats()?.activeMembers }} aktiv
                             </span>
                         </div>
@@ -445,8 +445,8 @@
                 <a routerLink="calendar"
                     class="bg-[var(--color-surface-raised)] p-3 md:p-4 rounded-xl border border-[var(--color-border)] hover:border-teal/50 transition-colors cursor-pointer group shadow-sm">
                     <div class="flex items-center gap-3">
-                        <div class="p-2 md:p-3 bg-teal/10 rounded-lg group-hover:bg-teal/20 transition-colors">
-                            <i class="pi pi-calendar text-lg md:text-xl text-teal"></i>
+                        <div class="kachel verlauf-teal p-2 md:p-3">
+                            <i class="pi pi-calendar text-lg md:text-xl"></i>
                         </div>
                         <div class="flex-1">
                             <div class="text-xl md:text-2xl font-bold text-[var(--color-text)]">
@@ -466,10 +466,10 @@
 
                 <!-- Wiki Stats Card -->
                 <a routerLink="wiki"
-                    class="bg-[var(--color-surface-raised)] p-3 md:p-4 rounded-xl border border-[var(--color-border)] hover:border-violet/50 transition-colors cursor-pointer group shadow-sm">
+                    class="bg-[var(--color-surface-raised)] p-3 md:p-4 rounded-xl border border-[var(--color-border)] hover:border-v-violett/50 transition-colors cursor-pointer group shadow-sm">
                     <div class="flex items-center gap-3">
-                        <div class="p-2 md:p-3 bg-violet/10 rounded-lg group-hover:bg-violet/20 transition-colors">
-                            <i class="pi pi-book text-lg md:text-xl text-violet"></i>
+                        <div class="kachel verlauf-violett p-2 md:p-3">
+                            <i class="pi pi-book text-lg md:text-xl"></i>
                         </div>
                         <div class="flex-1">
                             <div class="text-xl md:text-2xl font-bold text-[var(--color-text)]">
@@ -484,9 +484,8 @@
                 <a routerLink="files"
                     class="bg-[var(--color-surface-raised)] p-3 md:p-4 rounded-xl border border-[var(--color-border)] hover:border-amber-500/50 transition-colors cursor-pointer group shadow-sm">
                     <div class="flex items-center gap-3">
-                        <div
-                            class="p-2 md:p-3 bg-amber-500/10 rounded-lg group-hover:bg-amber-500/20 transition-colors">
-                            <i class="pi pi-folder text-lg md:text-xl text-amber-500"></i>
+                        <div class="kachel verlauf-sonne p-2 md:p-3">
+                            <i class="pi pi-folder text-lg md:text-xl"></i>
                         </div>
                         <div class="flex-1">
                             <div class="text-xl md:text-2xl font-bold text-[var(--color-text)]">
@@ -501,8 +500,8 @@
                 <a routerLink="feed"
                     class="bg-[var(--color-surface-raised)] p-3 md:p-4 rounded-xl border border-[var(--color-border)] hover:border-linke/50 transition-colors cursor-pointer group shadow-sm col-span-2 lg:col-span-1">
                     <div class="flex items-center gap-3">
-                        <div class="p-2 md:p-3 bg-linke/10 rounded-lg group-hover:bg-linke/20 transition-colors">
-                            <i class="pi pi-megaphone text-lg md:text-xl text-linke"></i>
+                        <div class="kachel verlauf-org p-2 md:p-3">
+                            <i class="pi pi-megaphone text-lg md:text-xl"></i>
                         </div>
                         <div class="flex-1">
                             <div class="text-xl md:text-2xl font-bold text-[var(--color-text)]">

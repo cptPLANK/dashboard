@@ -236,7 +236,7 @@
     <!-- Empty state -->
     @if (fileService.pinnedFiles().length === 0 && fileService.folderList().length === 0 && fileService.files().length === 0) {
     <div class="text-center py-20">
-        <i class="pi pi-cloud-upload text-6xl text-[var(--color-text-muted)] mb-4 block"></i>
+        <span class="kachel verlauf-sonne w-16 h-16 !rounded-2xl mb-4"><i class="pi pi-cloud-upload text-3xl"></i></span>
         <h2 class="text-lg font-bold text-[var(--color-text)] mb-2">Noch keine Dateien</h2>
         <p class="text-[var(--color-text-muted)] text-sm mb-4">Lade deine ersten Dokumente hoch.</p>
         <p-button label="Datei hochladen" icon="pi pi-upload" severity="danger" size="small"
